@@ -38,7 +38,7 @@ def evaluate_checkpoint(exp_name: str, model_type: str, checkpoint_path: str):
         metric_key = 'Classical_Test'
         display_name = 'Classical'
 
-    model.load_state_dict(torch.load(checkpoint_path, map_location=DEVICE))
+    model.load_state_dict(torch.load(checkpoint_path, map_location=DEVICE, weights_only=True))
     visualizer = MLVisualizer(out_dir=out_dir, fmt=cfg['plot_format'])
 
     test_and_log(model, DEVICE, test_loader, 0, metric_key, 0, dataset_name, visualizer, cfg['epochs'])

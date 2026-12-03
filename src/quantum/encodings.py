@@ -4,29 +4,43 @@ import torch
 import pennylane as qml
 
 
-# ---------------------------------------------------------------------------
-# 4-qubit amplitude encoding (used by MNIST/CIFAR100/STL10 4-qubit variants)
-# ---------------------------------------------------------------------------
 def amplitude_circuit(inputs, weights):
-    """Amplitude embedding. inputs must be a 2**n vector."""
+    """Amplitude embedding variational circuit.
+
+    Args:
+        inputs: Input vector or batch of vectors (dimension 2**num_qubits).
+        weights: Trainable gate parameters of shape (num_layers, num_qubits).
+    """
+    num_qubits = weights.shape[-1]
     inputs = torch.abs(inputs)
-    inputs = inputs / torch.norm(inputs)
+    inputs = inputs / torch.norm(inputs, dim=-1, keepdim=True)
 
-    qml.AmplitudeEmbedding(inputs, wires=range(len(inputs).bit_length() - 1),
-                           normalize=True, pad_with=0.)
-    qml.BasicEntanglerLayers(weights, wires=range(weights.shape[1]))
+    qml.AmplitudeEmbedding(
+        inputs,
+        wires=range(num_qubits),
+        normalize=True,
+        pad_with=0.0
+    )
+    qml.BasicEntanglerLayers(weights, wires=range(num_qubits))
 
-    return [qml.expval(qml.PauliZ(i)) for i in range(weights.shape[1])]
+    return [qml.expval(qml.PauliZ(i)) for i in range(num_qubits)]
 
 
-# ---------------------------------------------------------------------------
-# 2-qubit angle encoding (used by MNIST 2-qubit variant)
-# ---------------------------------------------------------------------------
 def angle_circuit(inputs, weights):
-    inputs = (inputs / torch.max(torch.abs(inputs))) * np.pi
-    qml.AngleEmbedding(inputs, wires=range(len(inputs)), rotation='Y')
-    qml.BasicEntanglerLayers(weights, wires=range(weights.shape[1]))
-    return [qml.expval(qml.PauliZ(i)) for i in range(weights.shape[1])]
+    """Angle embedding variational circuit.
+
+    Args:
+        inputs: Input vector or batch of vectors (dimension num_qubits).
+        weights: Trainable gate parameters of shape (num_layers, num_qubits).
+    """
+    num_qubits = weights.shape[-1]
+    max_val = torch.max(torch.abs(inputs), dim=-1, keepdim=True)[0]
+    inputs = (inputs / (max_val + 1e-8)) * np.pi
+
+    qml.AngleEmbedding(inputs, wires=range(num_qubits), rotation='Y')
+    qml.BasicEntanglerLayers(weights, wires=range(num_qubits))
+
+    return [qml.expval(qml.PauliZ(i)) for i in range(num_qubits)]
 
 
 CIRCUITS = {

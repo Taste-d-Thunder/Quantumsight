@@ -1,11 +1,24 @@
-torch==2.0.1
-torchvision==0.15.2
-pennylane==0.32.0
-numpy>=1.23
-scikit-learn>=1.2
-matplotlib>=3.7
-seaborn>=0.12
-pandas>=1.5
-psutil>=5.9
-GPUtil>=1.4
-torchattacks>=3.5
+# Deep Learning & Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Quantum Machine Learning
+pennylane>=0.32.0
+
+# Scientific Computing & ML Metrics
+numpy>=1.23.0
+scikit-learn>=1.2.0
+pandas>=1.5.0
+
+# Visualization & Plotting
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Adversarial Robustness & Resource Profiling
+torchattacks>=3.5.0
+psutil>=5.9.0
+GPUtil>=1.4.0
+
+# Interactive Notebooks
+jupyter>=1.0.0
+ipykernel>=6.20.0
