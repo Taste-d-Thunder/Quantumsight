@@ -13,11 +13,25 @@ Usage:
     python scripts/ablations.py --dataset STL10 --ablation qubits --qubits 2 3 4 --epochs 20
 """
 import os
+import gc
 import sys
 import copy
 import time
 import random
 import argparse
+
+if os.name == 'nt':
+    _dll_dirs = [
+        os.path.join(sys.prefix, 'bin'),
+        os.path.join(sys.prefix, 'Library', 'bin'),
+        os.path.join(sys.prefix, 'Lib', 'site-packages', 'torch', 'lib'),
+    ]
+    _extra_paths = [d for d in _dll_dirs if os.path.isdir(d)]
+    if _extra_paths:
+        os.environ['PATH'] = os.pathsep.join(_extra_paths) + os.pathsep + os.environ.get('PATH', '')
+        for _d in _extra_paths:
+            if hasattr(os, 'add_dll_directory'):
+                os.add_dll_directory(_d)
 import numpy as np
 import pandas as pd
 import torch
@@ -223,6 +237,11 @@ def run_single_config(
         f"MacroF1={test_f1:.4f} | PGD={pgd_rob if not np.isnan(pgd_rob) else 'skipped'}"
     )
 
+    del model, optimizer, scheduler, best_state
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
     return {
         **spec,
         'dataset': dataset_name,
@@ -386,16 +405,18 @@ def plot_ablation_results(df: pd.DataFrame, out_dir: str, fmt: str) -> None:
         fig, ax = plt.subplots(figsize=(8, 5))
         x = np.arange(len(agg))
         bars = ax.bar(x, agg['acc_mean'], yerr=agg['acc_std'], capsize=5, width=0.5, color=['#00b4d8', '#7209b7', '#f77f00'][:len(agg)])
-        for bar, f1_val in zip(bars, agg['f1_mean']):
+        top_y = float((agg['acc_mean'] + agg['acc_std']).max())
+        pad = max(top_y * 0.025, 0.8)
+        for bar, err_val, f1_val in zip(bars, agg['acc_std'], agg['f1_mean']):
             ax.text(
-                bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.8,
+                bar.get_x() + bar.get_width() / 2, bar.get_height() + float(err_val) + pad,
                 f"{bar.get_height():.2f}%\n(F1 {f1_val:.3f})", ha='center', va='bottom', fontsize=9
             )
         ax.set_xticks(x)
         ax.set_xticklabels(agg['label'])
         ax.set_ylabel('Test Accuracy (%)')
         ax.set_title(f"{df['dataset'].iloc[0]} Encoding & Baseline Comparison")
-        ax.set_ylim(0, min(108, max(agg['acc_mean'].max() + 12, 20)))
+        ax.set_ylim(0, min(115, max(top_y * 1.24, top_y + 14, 20)))
         ax.grid(True, axis='y', alpha=0.35)
         plt.tight_layout()
         plt.savefig(os.path.join(out_dir, f'ablation_encoding.{fmt}'), format=fmt, dpi=300, bbox_inches='tight')
@@ -405,7 +426,7 @@ def plot_ablation_results(df: pd.DataFrame, out_dir: str, fmt: str) -> None:
 def run_ablations(args) -> None:
     """Execute requested ablation studies, persist CSV results, and render comparison plots."""
     os.chdir(ROOT)
-    out_dir = os.path.join(ROOT, 'results', 'ablations', args.dataset.lower())
+    out_dir = os.path.abspath(args.out_dir) if args.out_dir else os.path.join(ROOT, 'results', 'ablations', args.dataset.lower())
     ckpt_dir = os.path.join(out_dir, 'checkpoints')
     os.makedirs(ckpt_dir, exist_ok=True)
 
@@ -424,15 +445,20 @@ def run_ablations(args) -> None:
             & (existing_df['num_layers'] == spec['num_layers'])
             & (existing_df['seed'] == spec['seed'])
         )
+        if 'epochs' in existing_df.columns:
+            mask = mask & (existing_df['epochs'] == args.epochs)
         return bool(mask.any())
 
     specs = build_ablation_specs(args)
     print(f"Dataset: {args.dataset} | Device: {DEVICE} | Total planned runs: {len(specs)}")
 
-    # Group by seed and cache identical (model, encoding, qubits, layers, seed) runs
+    # Group by seed and cache identical (model, encoding, qubits, layers, seed, epochs) runs
     loaders_by_seed = {}
     cached_results = {
-        (r['model'], r['encoding'], int(r['num_qubits']), int(r['num_layers']), int(r['seed'])): r
+        (
+            r['model'], r['encoding'], int(r['num_qubits']), int(r['num_layers']),
+            int(r['seed']), int(r.get('epochs', args.epochs))
+        ): r
         for r in records
     }
     for spec in specs:
@@ -440,7 +466,10 @@ def run_ablations(args) -> None:
             print(f"Skipping completed run: {spec}")
             continue
 
-        cache_key = (spec['model'], spec['encoding'], spec['num_qubits'], spec['num_layers'], spec['seed'])
+        cache_key = (
+            spec['model'], spec['encoding'], spec['num_qubits'],
+            spec['num_layers'], spec['seed'], args.epochs
+        )
         if cache_key in cached_results:
             reused = dict(cached_results[cache_key])
             reused['ablation_type'] = spec['ablation_type']
@@ -504,6 +533,7 @@ def parse_args():
     parser.add_argument('--skip-robustness', action='store_true', help="Skip PGD adversarial evaluation")
     parser.add_argument('--resume', action='store_true', help="Skip runs already present in ablation_results.csv")
     parser.add_argument('--max-batches', type=int, default=None, help="Cap batches per epoch for quick smoke testing")
+    parser.add_argument('--out-dir', default=None, help="Optional custom output directory (defaults to results/ablations/<dataset>)")
     return parser.parse_args()
 
 
