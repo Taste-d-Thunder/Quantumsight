@@ -1,0 +1,1098 @@
+
+=== Ablation batch started at 2026-12-07T01:28:03.735653 ===
+
+>>> Starting STL10 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset STL10 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: STL10 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Files already downloaded and verified
+Files already downloaded and verified
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=42 (trainable params: 4594968)
+========================================================================
+  Epoch [01/10] TrainLoss=2.3194 ValLoss=0.0351 ValAcc=18.60% ValF1=0.1272 (8.88s)
+  Epoch [02/10] TrainLoss=2.0560 ValLoss=0.0301 ValAcc=28.00% ValF1=0.1751 (9.02s)
+  Epoch [03/10] TrainLoss=1.8763 ValLoss=0.0353 ValAcc=20.70% ValF1=0.1369 (8.87s)
+  Epoch [04/10] TrainLoss=1.8513 ValLoss=0.0295 ValAcc=29.20% ValF1=0.2291 (8.89s)
+  Epoch [05/10] TrainLoss=1.7898 ValLoss=0.0287 ValAcc=34.30% ValF1=0.3029 (9.04s)
+  Epoch [06/10] TrainLoss=1.7411 ValLoss=0.0271 ValAcc=37.90% ValF1=0.3430 (9.05s)
+  Epoch [07/10] TrainLoss=1.6706 ValLoss=0.0263 ValAcc=42.90% ValF1=0.3799 (8.82s)
+  Epoch [08/10] TrainLoss=1.6249 ValLoss=0.0261 ValAcc=43.30% ValF1=0.3997 (8.78s)
+  Epoch [09/10] TrainLoss=1.5798 ValLoss=0.0255 ValAcc=44.20% ValF1=0.4003 (8.99s)
+  Epoch [10/10] TrainLoss=1.5547 ValLoss=0.0256 ValAcc=44.00% ValF1=0.4046 (8.73s)
+Adversarial Robustness (eps=0.1): 5.55%
+  -> Test: Acc=45.64% | P=0.4258 | R=0.4564 | MacroF1=0.4172 | PGD=5.55
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=42 (trainable params: 4603298)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1631 ValLoss=0.0329 ValAcc=28.80% ValF1=0.2254 (9.54s)
+  Epoch [02/10] TrainLoss=1.9190 ValLoss=0.0309 ValAcc=28.30% ValF1=0.2185 (9.75s)
+  Epoch [03/10] TrainLoss=1.8163 ValLoss=0.0295 ValAcc=32.50% ValF1=0.2579 (9.88s)
+  Epoch [04/10] TrainLoss=1.7255 ValLoss=0.0278 ValAcc=42.10% ValF1=0.3822 (9.72s)
+  Epoch [05/10] TrainLoss=1.6138 ValLoss=0.0270 ValAcc=41.20% ValF1=0.3853 (9.73s)
+  Epoch [06/10] TrainLoss=1.5333 ValLoss=0.0261 ValAcc=45.20% ValF1=0.4184 (9.55s)
+  Epoch [07/10] TrainLoss=1.4751 ValLoss=0.0245 ValAcc=50.90% ValF1=0.4806 (9.77s)
+  Epoch [08/10] TrainLoss=1.3824 ValLoss=0.0222 ValAcc=59.50% ValF1=0.5861 (9.52s)
+  Epoch [09/10] TrainLoss=1.3101 ValLoss=0.0217 ValAcc=59.00% ValF1=0.5760 (9.63s)
+  Epoch [10/10] TrainLoss=1.2720 ValLoss=0.0214 ValAcc=61.20% ValF1=0.6068 (9.75s)
+Adversarial Robustness (eps=0.1): 3.60%
+  -> Test: Acc=62.19% | P=0.6196 | R=0.6219 | MacroF1=0.6140 | PGD=3.6
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=42 (trainable params: 4603294)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1603 ValLoss=0.0315 ValAcc=25.90% ValF1=0.1884 (8.19s)
+  Epoch [02/10] TrainLoss=1.9315 ValLoss=0.0326 ValAcc=22.40% ValF1=0.1417 (8.41s)
+  Epoch [03/10] TrainLoss=1.8392 ValLoss=0.0283 ValAcc=32.20% ValF1=0.2684 (8.30s)
+  Epoch [04/10] TrainLoss=1.7695 ValLoss=0.0281 ValAcc=37.40% ValF1=0.3423 (8.41s)
+  Epoch [05/10] TrainLoss=1.7091 ValLoss=0.0274 ValAcc=39.50% ValF1=0.3707 (8.19s)
+  Epoch [06/10] TrainLoss=1.6180 ValLoss=0.0259 ValAcc=46.10% ValF1=0.4404 (8.28s)
+  Epoch [07/10] TrainLoss=1.5277 ValLoss=0.0252 ValAcc=45.40% ValF1=0.4215 (8.21s)
+  Epoch [08/10] TrainLoss=1.4535 ValLoss=0.0236 ValAcc=52.30% ValF1=0.5048 (8.03s)
+  Epoch [09/10] TrainLoss=1.3833 ValLoss=0.0226 ValAcc=56.00% ValF1=0.5472 (8.17s)
+  Epoch [10/10] TrainLoss=1.3595 ValLoss=0.0225 ValAcc=57.10% ValF1=0.5559 (8.43s)
+Adversarial Robustness (eps=0.1): 3.30%
+  -> Test: Acc=57.80% | P=0.5667 | R=0.5780 | MacroF1=0.5685 | PGD=3.3
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 42, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=42 (trainable params: 4603302)
+========================================================================
+  Epoch [01/10] TrainLoss=2.0864 ValLoss=0.0303 ValAcc=30.30% ValF1=0.2573 (11.20s)
+  Epoch [02/10] TrainLoss=1.8422 ValLoss=0.0299 ValAcc=33.30% ValF1=0.2604 (11.28s)
+  Epoch [03/10] TrainLoss=1.7797 ValLoss=0.0306 ValAcc=31.20% ValF1=0.2827 (11.96s)
+  Epoch [04/10] TrainLoss=1.6885 ValLoss=0.0300 ValAcc=35.90% ValF1=0.3361 (11.80s)
+  Epoch [05/10] TrainLoss=1.6053 ValLoss=0.0282 ValAcc=40.20% ValF1=0.3483 (11.45s)
+  Epoch [06/10] TrainLoss=1.5092 ValLoss=0.0250 ValAcc=52.70% ValF1=0.4892 (11.75s)
+  Epoch [07/10] TrainLoss=1.4200 ValLoss=0.0231 ValAcc=55.20% ValF1=0.5262 (11.31s)
+  Epoch [08/10] TrainLoss=1.3313 ValLoss=0.0216 ValAcc=60.20% ValF1=0.5948 (12.08s)
+  Epoch [09/10] TrainLoss=1.2717 ValLoss=0.0211 ValAcc=62.20% ValF1=0.6169 (11.58s)
+  Epoch [10/10] TrainLoss=1.2446 ValLoss=0.0210 ValAcc=61.90% ValF1=0.6093 (11.64s)
+Adversarial Robustness (eps=0.1): 3.67%
+  -> Test: Acc=63.38% | P=0.6389 | R=0.6338 | MacroF1=0.6322 | PGD=3.675
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=42 (trainable params: 4603306)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1926 ValLoss=0.0329 ValAcc=24.80% ValF1=0.1686 (12.73s)
+  Epoch [02/10] TrainLoss=1.9144 ValLoss=0.0436 ValAcc=21.50% ValF1=0.1383 (13.58s)
+  Epoch [03/10] TrainLoss=1.8485 ValLoss=0.0302 ValAcc=31.30% ValF1=0.2742 (13.39s)
+  Epoch [04/10] TrainLoss=1.7270 ValLoss=0.0324 ValAcc=30.10% ValF1=0.2533 (13.55s)
+  Epoch [05/10] TrainLoss=1.6597 ValLoss=0.0261 ValAcc=44.50% ValF1=0.3914 (13.57s)
+  Epoch [06/10] TrainLoss=1.5745 ValLoss=0.0270 ValAcc=43.00% ValF1=0.3983 (13.53s)
+  Epoch [07/10] TrainLoss=1.4790 ValLoss=0.0235 ValAcc=54.20% ValF1=0.5185 (13.46s)
+  Epoch [08/10] TrainLoss=1.4073 ValLoss=0.0222 ValAcc=56.80% ValF1=0.5418 (13.63s)
+  Epoch [09/10] TrainLoss=1.3414 ValLoss=0.0220 ValAcc=59.40% ValF1=0.5770 (13.78s)
+  Epoch [10/10] TrainLoss=1.2963 ValLoss=0.0217 ValAcc=60.40% ValF1=0.5901 (13.37s)
+Adversarial Robustness (eps=0.1): 4.72%
+  -> Test: Acc=60.99% | P=0.6033 | R=0.6099 | MacroF1=0.6001 | PGD=4.725
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 42, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=42 (trainable params: 1441430)
+========================================================================
+  Epoch [01/10] TrainLoss=2.3205 ValLoss=0.0356 ValAcc=18.20% ValF1=0.1128 (10.38s)
+  Epoch [02/10] TrainLoss=2.0776 ValLoss=0.0371 ValAcc=16.90% ValF1=0.0996 (9.89s)
+  Epoch [03/10] TrainLoss=1.8842 ValLoss=0.0346 ValAcc=24.90% ValF1=0.1794 (9.94s)
+  Epoch [04/10] TrainLoss=1.8293 ValLoss=0.0283 ValAcc=33.10% ValF1=0.2642 (10.12s)
+  Epoch [05/10] TrainLoss=1.7504 ValLoss=0.0275 ValAcc=38.20% ValF1=0.3330 (9.88s)
+  Epoch [06/10] TrainLoss=1.6998 ValLoss=0.0277 ValAcc=37.00% ValF1=0.3456 (9.79s)
+  Epoch [07/10] TrainLoss=1.6533 ValLoss=0.0265 ValAcc=40.30% ValF1=0.3775 (9.83s)
+  Epoch [08/10] TrainLoss=1.5996 ValLoss=0.0261 ValAcc=43.00% ValF1=0.4028 (10.11s)
+  Epoch [09/10] TrainLoss=1.5548 ValLoss=0.0248 ValAcc=44.80% ValF1=0.4314 (9.98s)
+  Epoch [10/10] TrainLoss=1.5169 ValLoss=0.0246 ValAcc=48.40% ValF1=0.4657 (9.95s)
+Adversarial Robustness (eps=0.1): 3.04%
+  -> Test: Acc=47.95% | P=0.4682 | R=0.4795 | MacroF1=0.4655 | PGD=3.0375
+Files already downloaded and verified
+Files already downloaded and verified
+
+========================================================================
+RUN: baseline | classical | enc=none | q=0 | L=0 | seed=0 (trainable params: 1687306)
+========================================================================
+  Epoch [01/10] TrainLoss=1.9819 ValLoss=0.0338 ValAcc=25.80% ValF1=0.1900 (9.26s)
+  Epoch [02/10] TrainLoss=1.8110 ValLoss=0.0318 ValAcc=28.90% ValF1=0.2257 (9.21s)
+  Epoch [03/10] TrainLoss=1.7608 ValLoss=0.0319 ValAcc=28.10% ValF1=0.2281 (8.86s)
+  Epoch [04/10] TrainLoss=1.7110 ValLoss=0.0400 ValAcc=17.50% ValF1=0.0917 (9.06s)
+  Epoch [05/10] TrainLoss=1.6746 ValLoss=0.0366 ValAcc=25.70% ValF1=0.1990 (8.85s)
+  Epoch [06/10] TrainLoss=1.6708 ValLoss=0.0326 ValAcc=30.50% ValF1=0.2895 (9.02s)
+  Epoch [07/10] TrainLoss=1.6438 ValLoss=0.0346 ValAcc=25.20% ValF1=0.2125 (8.93s)
+  Epoch [08/10] TrainLoss=1.6473 ValLoss=0.0332 ValAcc=32.20% ValF1=0.2469 (9.31s)
+  Epoch [09/10] TrainLoss=1.6104 ValLoss=0.0310 ValAcc=31.00% ValF1=0.2697 (8.73s)
+  Epoch [10/10] TrainLoss=1.6247 ValLoss=0.0296 ValAcc=35.70% ValF1=0.3420 (8.74s)
+Adversarial Robustness (eps=0.1): 6.12%
+  -> Test: Acc=38.04% | P=0.5248 | R=0.3804 | MacroF1=0.3715 | PGD=6.125
+Using default.qubit simulator with 2 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=2 | L=2 | seed=0 (trainable params: 4590738)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1534 ValLoss=0.0332 ValAcc=19.30% ValF1=0.0740 (9.51s)
+  Epoch [02/10] TrainLoss=2.0522 ValLoss=0.0448 ValAcc=11.50% ValF1=0.0549 (9.90s)
+  Epoch [03/10] TrainLoss=2.0099 ValLoss=0.0337 ValAcc=20.40% ValF1=0.1074 (10.04s)
+  Epoch [04/10] TrainLoss=1.9899 ValLoss=0.0328 ValAcc=22.30% ValF1=0.1495 (10.10s)
+  Epoch [05/10] TrainLoss=1.9402 ValLoss=0.0324 ValAcc=20.80% ValF1=0.1124 (10.12s)
+  Epoch [06/10] TrainLoss=1.8706 ValLoss=0.0294 ValAcc=28.70% ValF1=0.2111 (10.09s)
+  Epoch [07/10] TrainLoss=1.7817 ValLoss=0.0297 ValAcc=27.20% ValF1=0.1975 (10.13s)
+  Epoch [08/10] TrainLoss=1.7442 ValLoss=0.0281 ValAcc=33.10% ValF1=0.2844 (8.77s)
+  Epoch [09/10] TrainLoss=1.7232 ValLoss=0.0279 ValAcc=34.30% ValF1=0.2911 (10.09s)
+  Epoch [10/10] TrainLoss=1.7012 ValLoss=0.0277 ValAcc=34.50% ValF1=0.2988 (9.16s)
+Adversarial Robustness (eps=0.1): 9.10%
+  -> Test: Acc=35.85% | P=0.3324 | R=0.3585 | MacroF1=0.2969 | PGD=9.1
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=0 (trainable params: 4594968)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1564 ValLoss=0.0386 ValAcc=13.90% ValF1=0.0846 (12.28s)
+  Epoch [02/10] TrainLoss=1.9216 ValLoss=0.0328 ValAcc=22.70% ValF1=0.1639 (12.06s)
+  Epoch [03/10] TrainLoss=1.8791 ValLoss=0.0315 ValAcc=27.20% ValF1=0.2260 (12.05s)
+  Epoch [04/10] TrainLoss=1.7809 ValLoss=0.0279 ValAcc=35.00% ValF1=0.2945 (12.43s)
+  Epoch [05/10] TrainLoss=1.7165 ValLoss=0.0281 ValAcc=34.40% ValF1=0.2888 (10.31s)
+  Epoch [06/10] TrainLoss=1.6303 ValLoss=0.0258 ValAcc=46.00% ValF1=0.4286 (12.24s)
+  Epoch [07/10] TrainLoss=1.5363 ValLoss=0.0282 ValAcc=38.50% ValF1=0.3556 (11.77s)
+  Epoch [08/10] TrainLoss=1.4728 ValLoss=0.0237 ValAcc=51.90% ValF1=0.4948 (9.15s)
+  Epoch [09/10] TrainLoss=1.4194 ValLoss=0.0228 ValAcc=53.40% ValF1=0.5165 (8.93s)
+  Epoch [10/10] TrainLoss=1.3771 ValLoss=0.0226 ValAcc=56.10% ValF1=0.5391 (9.74s)
+Adversarial Robustness (eps=0.1): 4.17%
+  -> Test: Acc=58.02% | P=0.5672 | R=0.5803 | MacroF1=0.5571 | PGD=4.175
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=0 (trainable params: 4603298)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1968 ValLoss=0.0339 ValAcc=21.50% ValF1=0.1479 (13.51s)
+  Epoch [02/10] TrainLoss=1.8859 ValLoss=0.0358 ValAcc=24.80% ValF1=0.1848 (13.50s)
+  Epoch [03/10] TrainLoss=1.7811 ValLoss=0.0302 ValAcc=32.90% ValF1=0.2822 (13.45s)
+  Epoch [04/10] TrainLoss=1.6700 ValLoss=0.0271 ValAcc=43.20% ValF1=0.3922 (13.53s)
+  Epoch [05/10] TrainLoss=1.5901 ValLoss=0.0260 ValAcc=45.50% ValF1=0.4375 (13.59s)
+  Epoch [06/10] TrainLoss=1.5068 ValLoss=0.0238 ValAcc=51.50% ValF1=0.5042 (13.73s)
+  Epoch [07/10] TrainLoss=1.4247 ValLoss=0.0234 ValAcc=53.70% ValF1=0.5140 (13.72s)
+  Epoch [08/10] TrainLoss=1.3309 ValLoss=0.0223 ValAcc=56.50% ValF1=0.5641 (13.48s)
+  Epoch [09/10] TrainLoss=1.2907 ValLoss=0.0214 ValAcc=61.60% ValF1=0.6147 (13.96s)
+  Epoch [10/10] TrainLoss=1.2672 ValLoss=0.0212 ValAcc=61.20% ValF1=0.6105 (14.21s)
+Adversarial Robustness (eps=0.1): 4.14%
+  -> Test: Acc=62.06% | P=0.6233 | R=0.6206 | MacroF1=0.6122 | PGD=4.1375
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=0 (trainable params: 4603294)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1892 ValLoss=0.0341 ValAcc=21.60% ValF1=0.1650 (11.74s)
+  Epoch [02/10] TrainLoss=1.8953 ValLoss=0.0327 ValAcc=27.90% ValF1=0.1809 (11.45s)
+  Epoch [03/10] TrainLoss=1.8260 ValLoss=0.0311 ValAcc=32.80% ValF1=0.2780 (11.32s)
+  Epoch [04/10] TrainLoss=1.7549 ValLoss=0.0318 ValAcc=29.70% ValF1=0.2624 (11.10s)
+  Epoch [05/10] TrainLoss=1.6478 ValLoss=0.0272 ValAcc=41.50% ValF1=0.3835 (11.46s)
+  Epoch [06/10] TrainLoss=1.5438 ValLoss=0.0252 ValAcc=48.50% ValF1=0.4597 (11.48s)
+  Epoch [07/10] TrainLoss=1.4521 ValLoss=0.0237 ValAcc=52.70% ValF1=0.5147 (11.47s)
+  Epoch [08/10] TrainLoss=1.3854 ValLoss=0.0226 ValAcc=57.90% ValF1=0.5662 (11.97s)
+  Epoch [09/10] TrainLoss=1.3309 ValLoss=0.0214 ValAcc=63.30% ValF1=0.6259 (11.17s)
+  Epoch [10/10] TrainLoss=1.2982 ValLoss=0.0216 ValAcc=60.50% ValF1=0.6000 (10.98s)
+Adversarial Robustness (eps=0.1): 6.62%
+  -> Test: Acc=60.83% | P=0.6021 | R=0.6083 | MacroF1=0.5916 | PGD=6.625
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 0, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=0 (trainable params: 4603302)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1353 ValLoss=0.0320 ValAcc=27.50% ValF1=0.2240 (15.21s)
+  Epoch [02/10] TrainLoss=1.9071 ValLoss=0.0321 ValAcc=26.40% ValF1=0.2142 (15.22s)
+  Epoch [03/10] TrainLoss=1.8228 ValLoss=0.0324 ValAcc=30.70% ValF1=0.2645 (14.89s)
+  Epoch [04/10] TrainLoss=1.6881 ValLoss=0.0273 ValAcc=41.30% ValF1=0.3927 (14.90s)
+  Epoch [05/10] TrainLoss=1.6186 ValLoss=0.0259 ValAcc=45.60% ValF1=0.4479 (15.34s)
+  Epoch [06/10] TrainLoss=1.5168 ValLoss=0.0271 ValAcc=43.40% ValF1=0.4199 (15.03s)
+  Epoch [07/10] TrainLoss=1.4566 ValLoss=0.0235 ValAcc=54.20% ValF1=0.5303 (15.21s)
+  Epoch [08/10] TrainLoss=1.3778 ValLoss=0.0223 ValAcc=57.20% ValF1=0.5685 (15.00s)
+  Epoch [09/10] TrainLoss=1.3138 ValLoss=0.0219 ValAcc=59.50% ValF1=0.5964 (14.98s)
+  Epoch [10/10] TrainLoss=1.2765 ValLoss=0.0217 ValAcc=59.20% ValF1=0.5921 (15.09s)
+Adversarial Robustness (eps=0.1): 4.09%
+  -> Test: Acc=60.55% | P=0.6054 | R=0.6055 | MacroF1=0.6009 | PGD=4.0875
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=0 (trainable params: 4603306)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1684 ValLoss=0.0358 ValAcc=20.10% ValF1=0.1339 (15.62s)
+  Epoch [02/10] TrainLoss=1.9007 ValLoss=0.0314 ValAcc=25.80% ValF1=0.2109 (16.26s)
+  Epoch [03/10] TrainLoss=1.7912 ValLoss=0.0299 ValAcc=31.80% ValF1=0.2682 (16.61s)
+  Epoch [04/10] TrainLoss=1.6855 ValLoss=0.0303 ValAcc=31.90% ValF1=0.2874 (16.68s)
+  Epoch [05/10] TrainLoss=1.5892 ValLoss=0.0284 ValAcc=39.50% ValF1=0.3734 (16.86s)
+  Epoch [06/10] TrainLoss=1.5278 ValLoss=0.0261 ValAcc=44.30% ValF1=0.4195 (16.78s)
+  Epoch [07/10] TrainLoss=1.4380 ValLoss=0.0226 ValAcc=56.60% ValF1=0.5596 (16.58s)
+  Epoch [08/10] TrainLoss=1.3454 ValLoss=0.0227 ValAcc=56.80% ValF1=0.5552 (16.63s)
+  Epoch [09/10] TrainLoss=1.2975 ValLoss=0.0216 ValAcc=59.60% ValF1=0.5904 (17.13s)
+  Epoch [10/10] TrainLoss=1.2782 ValLoss=0.0215 ValAcc=61.50% ValF1=0.6165 (16.94s)
+Adversarial Robustness (eps=0.1): 4.55%
+  -> Test: Acc=62.12% | P=0.6228 | R=0.6213 | MacroF1=0.6144 | PGD=4.55
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 0, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=0 (trainable params: 1441430)
+========================================================================
+  Epoch [01/10] TrainLoss=2.2896 ValLoss=0.0339 ValAcc=19.70% ValF1=0.1347 (10.03s)
+  Epoch [02/10] TrainLoss=2.1077 ValLoss=0.0383 ValAcc=15.90% ValF1=0.1230 (10.17s)
+  Epoch [03/10] TrainLoss=1.9111 ValLoss=0.0295 ValAcc=28.20% ValF1=0.2289 (10.26s)
+  Epoch [04/10] TrainLoss=1.8467 ValLoss=0.0299 ValAcc=28.50% ValF1=0.2539 (10.26s)
+  Epoch [05/10] TrainLoss=1.7973 ValLoss=0.0291 ValAcc=33.30% ValF1=0.2850 (10.31s)
+  Epoch [06/10] TrainLoss=1.7635 ValLoss=0.0277 ValAcc=35.60% ValF1=0.3082 (10.22s)
+  Epoch [07/10] TrainLoss=1.7175 ValLoss=0.0277 ValAcc=36.10% ValF1=0.3303 (10.40s)
+  Epoch [08/10] TrainLoss=1.6737 ValLoss=0.0267 ValAcc=38.60% ValF1=0.3706 (9.98s)
+  Epoch [09/10] TrainLoss=1.6264 ValLoss=0.0263 ValAcc=37.70% ValF1=0.3702 (9.92s)
+  Epoch [10/10] TrainLoss=1.5974 ValLoss=0.0261 ValAcc=40.00% ValF1=0.3912 (10.36s)
+Adversarial Robustness (eps=0.1): 6.44%
+  -> Test: Acc=42.16% | P=0.4152 | R=0.4216 | MacroF1=0.3987 | PGD=6.4375
+Files already downloaded and verified
+Files already downloaded and verified
+
+========================================================================
+RUN: baseline | classical | enc=none | q=0 | L=0 | seed=1 (trainable params: 1687306)
+========================================================================
+  Epoch [01/10] TrainLoss=1.9761 ValLoss=0.0313 ValAcc=28.30% ValF1=0.2543 (7.79s)
+  Epoch [02/10] TrainLoss=1.8361 ValLoss=0.0298 ValAcc=33.00% ValF1=0.2806 (7.26s)
+  Epoch [03/10] TrainLoss=1.7890 ValLoss=0.0278 ValAcc=41.90% ValF1=0.3694 (7.54s)
+  Epoch [04/10] TrainLoss=1.7364 ValLoss=0.0384 ValAcc=23.50% ValF1=0.1727 (7.62s)
+  Epoch [05/10] TrainLoss=1.7644 ValLoss=0.0322 ValAcc=27.50% ValF1=0.2375 (7.39s)
+  Epoch [06/10] TrainLoss=1.7140 ValLoss=0.0325 ValAcc=30.10% ValF1=0.2137 (7.35s)
+  Epoch [07/10] TrainLoss=1.6897 ValLoss=0.0275 ValAcc=43.20% ValF1=0.3704 (7.35s)
+  Epoch [08/10] TrainLoss=1.6753 ValLoss=0.0338 ValAcc=24.30% ValF1=0.2115 (7.54s)
+  Epoch [09/10] TrainLoss=1.6849 ValLoss=0.0299 ValAcc=33.40% ValF1=0.2890 (7.78s)
+  Epoch [10/10] TrainLoss=1.6459 ValLoss=0.0315 ValAcc=33.30% ValF1=0.2933 (7.58s)
+Adversarial Robustness (eps=0.1): 8.12%
+  -> Test: Acc=41.27% | P=0.4701 | R=0.4127 | MacroF1=0.3769 | PGD=8.125
+Using default.qubit simulator with 2 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=2 | L=2 | seed=1 (trainable params: 4590738)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1930 ValLoss=0.0321 ValAcc=19.80% ValF1=0.1271 (9.08s)
+  Epoch [02/10] TrainLoss=2.0487 ValLoss=0.0328 ValAcc=16.60% ValF1=0.0951 (8.31s)
+  Epoch [03/10] TrainLoss=1.9429 ValLoss=0.0297 ValAcc=23.30% ValF1=0.1823 (7.85s)
+  Epoch [04/10] TrainLoss=1.8606 ValLoss=0.0332 ValAcc=23.10% ValF1=0.1661 (8.12s)
+  Epoch [05/10] TrainLoss=1.8000 ValLoss=0.0294 ValAcc=29.30% ValF1=0.2455 (7.83s)
+  Epoch [06/10] TrainLoss=1.7417 ValLoss=0.0268 ValAcc=40.50% ValF1=0.3755 (7.74s)
+  Epoch [07/10] TrainLoss=1.6823 ValLoss=0.0265 ValAcc=39.90% ValF1=0.3441 (7.78s)
+  Epoch [08/10] TrainLoss=1.6359 ValLoss=0.0254 ValAcc=45.40% ValF1=0.4099 (7.84s)
+  Epoch [09/10] TrainLoss=1.5963 ValLoss=0.0252 ValAcc=45.20% ValF1=0.4199 (7.85s)
+  Epoch [10/10] TrainLoss=1.5702 ValLoss=0.0250 ValAcc=46.30% ValF1=0.4227 (7.74s)
+Adversarial Robustness (eps=0.1): 5.60%
+  -> Test: Acc=45.38% | P=0.4595 | R=0.4537 | MacroF1=0.4267 | PGD=5.6
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=1 (trainable params: 4594968)
+========================================================================
+  Epoch [01/10] TrainLoss=2.2104 ValLoss=0.0340 ValAcc=22.40% ValF1=0.1879 (8.60s)
+  Epoch [02/10] TrainLoss=1.9778 ValLoss=0.0317 ValAcc=22.60% ValF1=0.1545 (9.31s)
+  Epoch [03/10] TrainLoss=1.8683 ValLoss=0.0298 ValAcc=33.40% ValF1=0.2803 (9.21s)
+  Epoch [04/10] TrainLoss=1.7915 ValLoss=0.0290 ValAcc=33.40% ValF1=0.2978 (8.77s)
+  Epoch [05/10] TrainLoss=1.7343 ValLoss=0.0265 ValAcc=39.90% ValF1=0.3577 (9.10s)
+  Epoch [06/10] TrainLoss=1.6573 ValLoss=0.0269 ValAcc=39.60% ValF1=0.3456 (8.99s)
+  Epoch [07/10] TrainLoss=1.6125 ValLoss=0.0254 ValAcc=44.20% ValF1=0.4268 (9.10s)
+  Epoch [08/10] TrainLoss=1.5550 ValLoss=0.0249 ValAcc=48.00% ValF1=0.4715 (9.17s)
+  Epoch [09/10] TrainLoss=1.5029 ValLoss=0.0245 ValAcc=49.20% ValF1=0.4849 (9.12s)
+  Epoch [10/10] TrainLoss=1.4704 ValLoss=0.0246 ValAcc=49.70% ValF1=0.4861 (9.03s)
+Adversarial Robustness (eps=0.1): 6.11%
+  -> Test: Acc=51.89% | P=0.5199 | R=0.5189 | MacroF1=0.5151 | PGD=6.1125
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=1 (trainable params: 4603298)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1891 ValLoss=0.0366 ValAcc=17.50% ValF1=0.0910 (9.60s)
+  Epoch [02/10] TrainLoss=1.9051 ValLoss=0.0316 ValAcc=30.70% ValF1=0.2713 (10.02s)
+  Epoch [03/10] TrainLoss=1.7841 ValLoss=0.0304 ValAcc=33.40% ValF1=0.3186 (9.77s)
+  Epoch [04/10] TrainLoss=1.6943 ValLoss=0.0302 ValAcc=36.60% ValF1=0.3183 (9.93s)
+  Epoch [05/10] TrainLoss=1.5904 ValLoss=0.0242 ValAcc=51.20% ValF1=0.4928 (9.66s)
+  Epoch [06/10] TrainLoss=1.5018 ValLoss=0.0246 ValAcc=51.90% ValF1=0.4905 (10.04s)
+  Epoch [07/10] TrainLoss=1.4129 ValLoss=0.0226 ValAcc=58.80% ValF1=0.5699 (9.99s)
+  Epoch [08/10] TrainLoss=1.3440 ValLoss=0.0217 ValAcc=61.80% ValF1=0.6039 (9.97s)
+  Epoch [09/10] TrainLoss=1.2957 ValLoss=0.0207 ValAcc=64.70% ValF1=0.6366 (9.72s)
+  Epoch [10/10] TrainLoss=1.2538 ValLoss=0.0210 ValAcc=62.20% ValF1=0.6110 (9.81s)
+Adversarial Robustness (eps=0.1): 5.69%
+  -> Test: Acc=63.11% | P=0.6300 | R=0.6311 | MacroF1=0.6247 | PGD=5.6875
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=1 (trainable params: 4603294)
+========================================================================
+  Epoch [01/10] TrainLoss=2.1939 ValLoss=0.0325 ValAcc=24.20% ValF1=0.1912 (8.59s)
+  Epoch [02/10] TrainLoss=1.9379 ValLoss=0.0320 ValAcc=23.40% ValF1=0.1439 (8.71s)
+  Epoch [03/10] TrainLoss=1.8605 ValLoss=0.0282 ValAcc=36.00% ValF1=0.3268 (8.48s)
+  Epoch [04/10] TrainLoss=1.7660 ValLoss=0.0279 ValAcc=39.20% ValF1=0.3445 (8.35s)
+  Epoch [05/10] TrainLoss=1.6946 ValLoss=0.0278 ValAcc=39.50% ValF1=0.3641 (8.32s)
+  Epoch [06/10] TrainLoss=1.6005 ValLoss=0.0245 ValAcc=49.10% ValF1=0.4493 (8.51s)
+  Epoch [07/10] TrainLoss=1.5199 ValLoss=0.0239 ValAcc=54.00% ValF1=0.5199 (8.46s)
+  Epoch [08/10] TrainLoss=1.4387 ValLoss=0.0231 ValAcc=54.90% ValF1=0.5262 (8.44s)
+  Epoch [09/10] TrainLoss=1.3931 ValLoss=0.0223 ValAcc=59.00% ValF1=0.5682 (8.51s)
+  Epoch [10/10] TrainLoss=1.3452 ValLoss=0.0218 ValAcc=60.80% ValF1=0.5835 (8.56s)
+Adversarial Robustness (eps=0.1): 4.61%
+  -> Test: Acc=59.36% | P=0.5929 | R=0.5936 | MacroF1=0.5794 | PGD=4.6125
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 1, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=1 (trainable params: 4603302)
+========================================================================
+  Epoch [01/10] TrainLoss=2.2312 ValLoss=0.0345 ValAcc=23.20% ValF1=0.1522 (12.08s)
+  Epoch [02/10] TrainLoss=1.9832 ValLoss=0.0309 ValAcc=28.90% ValF1=0.2276 (12.51s)
+  Epoch [03/10] TrainLoss=1.8278 ValLoss=0.0298 ValAcc=33.70% ValF1=0.2826 (12.23s)
+  Epoch [04/10] TrainLoss=1.7476 ValLoss=0.0294 ValAcc=34.20% ValF1=0.3261 (11.76s)
+  Epoch [05/10] TrainLoss=1.6601 ValLoss=0.0267 ValAcc=43.30% ValF1=0.4362 (11.87s)
+  Epoch [06/10] TrainLoss=1.5687 ValLoss=0.0239 ValAcc=52.80% ValF1=0.4983 (11.83s)
+  Epoch [07/10] TrainLoss=1.4651 ValLoss=0.0232 ValAcc=56.00% ValF1=0.5415 (11.82s)
+  Epoch [08/10] TrainLoss=1.3701 ValLoss=0.0221 ValAcc=60.20% ValF1=0.5852 (11.81s)
+  Epoch [09/10] TrainLoss=1.3129 ValLoss=0.0211 ValAcc=63.20% ValF1=0.6175 (12.01s)
+  Epoch [10/10] TrainLoss=1.2866 ValLoss=0.0211 ValAcc=61.30% ValF1=0.5988 (12.32s)
+Adversarial Robustness (eps=0.1): 7.16%
+  -> Test: Acc=62.80% | P=0.6192 | R=0.6280 | MacroF1=0.6181 | PGD=7.1625
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=1 (trainable params: 4603306)
+========================================================================
+  Epoch [01/10] TrainLoss=2.2341 ValLoss=0.0352 ValAcc=21.80% ValF1=0.1428 (12.72s)
+  Epoch [02/10] TrainLoss=1.9784 ValLoss=0.0319 ValAcc=26.80% ValF1=0.2120 (13.60s)
+  Epoch [03/10] TrainLoss=1.8193 ValLoss=0.0323 ValAcc=30.40% ValF1=0.2290 (13.93s)
+  Epoch [04/10] TrainLoss=1.7652 ValLoss=0.0290 ValAcc=37.00% ValF1=0.3199 (13.61s)
+  Epoch [05/10] TrainLoss=1.6734 ValLoss=0.0267 ValAcc=43.90% ValF1=0.4026 (13.50s)
+  Epoch [06/10] TrainLoss=1.5925 ValLoss=0.0264 ValAcc=42.40% ValF1=0.3852 (13.53s)
+  Epoch [07/10] TrainLoss=1.5074 ValLoss=0.0252 ValAcc=48.60% ValF1=0.4642 (13.70s)
+  Epoch [08/10] TrainLoss=1.4360 ValLoss=0.0234 ValAcc=52.70% ValF1=0.5097 (13.49s)
+  Epoch [09/10] TrainLoss=1.3854 ValLoss=0.0230 ValAcc=55.40% ValF1=0.5472 (13.52s)
+  Epoch [10/10] TrainLoss=1.3507 ValLoss=0.0228 ValAcc=56.50% ValF1=0.5571 (13.74s)
+Adversarial Robustness (eps=0.1): 4.59%
+  -> Test: Acc=56.90% | P=0.5745 | R=0.5690 | MacroF1=0.5650 | PGD=4.5875
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 1, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=1 (trainable params: 1441430)
+========================================================================
+  Epoch [01/10] TrainLoss=2.3178 ValLoss=0.0349 ValAcc=18.80% ValF1=0.0979 (9.96s)
+  Epoch [02/10] TrainLoss=2.0568 ValLoss=0.0383 ValAcc=12.80% ValF1=0.0566 (10.25s)
+  Epoch [03/10] TrainLoss=2.0784 ValLoss=0.0309 ValAcc=19.90% ValF1=0.1036 (10.14s)
+  Epoch [04/10] TrainLoss=1.9626 ValLoss=0.0317 ValAcc=18.10% ValF1=0.0941 (9.99s)
+  Epoch [05/10] TrainLoss=1.9274 ValLoss=0.0347 ValAcc=19.70% ValF1=0.1337 (10.05s)
+  Epoch [06/10] TrainLoss=1.8994 ValLoss=0.0293 ValAcc=28.60% ValF1=0.2180 (10.31s)
+  Epoch [07/10] TrainLoss=1.8391 ValLoss=0.0285 ValAcc=31.50% ValF1=0.2657 (10.22s)
+  Epoch [08/10] TrainLoss=1.7778 ValLoss=0.0275 ValAcc=38.40% ValF1=0.3563 (10.07s)
+  Epoch [09/10] TrainLoss=1.7221 ValLoss=0.0270 ValAcc=42.30% ValF1=0.3857 (9.89s)
+  Epoch [10/10] TrainLoss=1.6928 ValLoss=0.0271 ValAcc=40.10% ValF1=0.3551 (10.05s)
+Adversarial Robustness (eps=0.1): 7.20%
+  -> Test: Acc=41.39% | P=0.3943 | R=0.4139 | MacroF1=0.3721 | PGD=7.2
+
+========================================================================
+ABLATION SUMMARY
+========================================================================
+ablation_type dataset     model  encoding  num_qubits  num_layers  params  best_val_acc_mean  best_val_acc_std  test_acc_mean  test_acc_std  test_f1_mean  test_f1_std  pgd_robustness_mean  pgd_robustness_std  avg_epoch_sec_mean  avg_epoch_sec_std
+     baseline   STL10 classical      none           0           0 1687306          39.200000          3.774917      38.758333      2.244797      0.352833     0.037107             9.029167            3.446382            7.903000           0.962631
+        depth   STL10    hybrid amplitude           4           1 4603294          60.400000          3.119295      59.329167      1.512775      0.579833     0.011556             4.845833            1.674736            9.390000           1.757435
+        depth   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+        depth   STL10    hybrid amplitude           4           3 4603302          61.633333          1.913984      62.241667      1.492970      0.617067     0.015676             4.975000            1.905625           12.905000           1.901887
+        depth   STL10    hybrid amplitude           4           4 4603306          59.466667          2.627420      60.004167      2.747793      0.593167     0.025419             4.620833            0.092139           14.533333           1.796261
+     encoding   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+     encoding   STL10    hybrid     angle           4           2 1441430          43.566667          4.340891      43.833333      3.586135      0.412100     0.048120             5.558333            2.216146           10.090000           0.103015
+       qubits   STL10    hybrid amplitude           2           2 4590738          37.133333          8.174554      36.891667      8.013439      0.312700     0.106979             9.379167            3.926201            8.476000           1.154544
+       qubits   STL10    hybrid amplitude           3           2 4594968          50.000000          5.955670      51.850000      6.193835      0.496467     0.071787             5.279167            0.996739            9.681667           1.226652
+       qubits   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+
+Saved results to: D:\DSW Project\Quantumsight\results\ablations\stl10
+
+<<< Finished STL10 (exit=0, 646.4 min)
+
+>>> Starting CIFAR100 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset CIFAR100 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: CIFAR100 | Device: cuda | Total planned runs: 30
+Files already downloaded and verified
+Files already downloaded and verified
+
+========================================================================
+RUN: baseline | classical | enc=none | q=0 | L=0 | seed=42 (trainable params: 1710436)
+========================================================================
+  Epoch [01/10] TrainLoss=4.0901 ValLoss=0.0637 ValAcc=8.30% ValF1=0.0448 (33.64s)
+  Epoch [02/10] TrainLoss=3.9099 ValLoss=0.0619 ValAcc=10.76% ValF1=0.0767 (34.32s)
+  Epoch [03/10] TrainLoss=3.7558 ValLoss=0.0608 ValAcc=12.39% ValF1=0.0946 (34.23s)
+  Epoch [04/10] TrainLoss=3.6177 ValLoss=0.0570 ValAcc=16.72% ValF1=0.1298 (34.40s)
+  Epoch [05/10] TrainLoss=3.5187 ValLoss=0.0553 ValAcc=19.47% ValF1=0.1544 (34.38s)
+  Epoch [06/10] TrainLoss=3.4420 ValLoss=0.0538 ValAcc=22.22% ValF1=0.1861 (34.32s)
+  Epoch [07/10] TrainLoss=3.3782 ValLoss=0.0528 ValAcc=23.57% ValF1=0.2054 (34.37s)
+  Epoch [08/10] TrainLoss=3.3365 ValLoss=0.0531 ValAcc=23.66% ValF1=0.2175 (34.32s)
+  Epoch [09/10] TrainLoss=3.3014 ValLoss=0.0506 ValAcc=28.12% ValF1=0.2529 (33.75s)
+  Epoch [10/10] TrainLoss=3.2792 ValLoss=0.0513 ValAcc=25.92% ValF1=0.2331 (34.34s)
+Adversarial Robustness (eps=0.1): 1.00%
+  -> Test: Acc=28.38% | P=0.2952 | R=0.2838 | MacroF1=0.2579 | PGD=1.0
+Using default.qubit simulator with 2 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=2 | L=2 | seed=42 (trainable params: 1158380)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4899 ValLoss=0.0673 ValAcc=3.88% ValF1=0.0117 (50.46s)
+  Epoch [02/10] TrainLoss=4.2214 ValLoss=0.0656 ValAcc=5.80% ValF1=0.0211 (51.48s)
+  Epoch [03/10] TrainLoss=4.1394 ValLoss=0.0634 ValAcc=6.42% ValF1=0.0281 (51.50s)
+  Epoch [04/10] TrainLoss=4.0568 ValLoss=0.0629 ValAcc=8.28% ValF1=0.0412 (51.39s)
+  Epoch [05/10] TrainLoss=3.9796 ValLoss=0.0617 ValAcc=8.74% ValF1=0.0481 (51.39s)
+  Epoch [06/10] TrainLoss=3.9109 ValLoss=0.0601 ValAcc=9.57% ValF1=0.0510 (51.49s)
+  Epoch [07/10] TrainLoss=3.8405 ValLoss=0.0591 ValAcc=11.25% ValF1=0.0633 (51.97s)
+  Epoch [08/10] TrainLoss=3.7799 ValLoss=0.0581 ValAcc=12.64% ValF1=0.0730 (51.68s)
+  Epoch [09/10] TrainLoss=3.7333 ValLoss=0.0577 ValAcc=13.15% ValF1=0.0792 (51.62s)
+  Epoch [10/10] TrainLoss=3.7095 ValLoss=0.0576 ValAcc=13.53% ValF1=0.0796 (51.54s)
+Adversarial Robustness (eps=0.1): 0.61%
+  -> Test: Acc=14.09% | P=0.0724 | R=0.1409 | MacroF1=0.0812 | PGD=0.61
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=42 (trainable params: 1160562)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4108 ValLoss=0.0650 ValAcc=6.26% ValF1=0.0242 (61.44s)
+  Epoch [02/10] TrainLoss=4.0881 ValLoss=0.0625 ValAcc=8.00% ValF1=0.0429 (62.06s)
+  Epoch [03/10] TrainLoss=3.9588 ValLoss=0.0607 ValAcc=10.44% ValF1=0.0592 (61.89s)
+  Epoch [04/10] TrainLoss=3.8663 ValLoss=0.0597 ValAcc=11.92% ValF1=0.0745 (62.64s)
+  Epoch [05/10] TrainLoss=3.7622 ValLoss=0.0578 ValAcc=14.37% ValF1=0.0902 (62.49s)
+  Epoch [06/10] TrainLoss=3.6729 ValLoss=0.0559 ValAcc=17.58% ValF1=0.1240 (62.09s)
+  Epoch [07/10] TrainLoss=3.5778 ValLoss=0.0547 ValAcc=19.13% ValF1=0.1401 (62.25s)
+  Epoch [08/10] TrainLoss=3.4899 ValLoss=0.0538 ValAcc=20.96% ValF1=0.1597 (62.78s)
+  Epoch [09/10] TrainLoss=3.4249 ValLoss=0.0531 ValAcc=22.19% ValF1=0.1708 (62.87s)
+  Epoch [10/10] TrainLoss=3.3876 ValLoss=0.0528 ValAcc=22.26% ValF1=0.1723 (62.10s)
+Adversarial Robustness (eps=0.1): 1.08%
+  -> Test: Acc=23.62% | P=0.1728 | R=0.2362 | MacroF1=0.1832 | PGD=1.08
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=42 (trainable params: 1164796)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4288 ValLoss=0.0640 ValAcc=8.49% ValF1=0.0409 (72.48s)
+  Epoch [02/10] TrainLoss=4.0024 ValLoss=0.0610 ValAcc=10.85% ValF1=0.0623 (73.09s)
+  Epoch [03/10] TrainLoss=3.8522 ValLoss=0.0596 ValAcc=12.41% ValF1=0.0818 (71.80s)
+  Epoch [04/10] TrainLoss=3.7298 ValLoss=0.0579 ValAcc=14.58% ValF1=0.1057 (72.24s)
+  Epoch [05/10] TrainLoss=3.6079 ValLoss=0.0564 ValAcc=16.77% ValF1=0.1254 (72.36s)
+  Epoch [06/10] TrainLoss=3.4916 ValLoss=0.0546 ValAcc=20.24% ValF1=0.1491 (72.44s)
+  Epoch [07/10] TrainLoss=3.3847 ValLoss=0.0522 ValAcc=23.73% ValF1=0.1942 (71.82s)
+  Epoch [08/10] TrainLoss=3.2877 ValLoss=0.0505 ValAcc=26.30% ValF1=0.2170 (72.31s)
+  Epoch [09/10] TrainLoss=3.2123 ValLoss=0.0500 ValAcc=27.12% ValF1=0.2256 (72.06s)
+  Epoch [10/10] TrainLoss=3.1738 ValLoss=0.0495 ValAcc=27.91% ValF1=0.2304 (72.82s)
+Adversarial Robustness (eps=0.1): 1.09%
+  -> Test: Acc=29.20% | P=0.2443 | R=0.2920 | MacroF1=0.2422 | PGD=1.09
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=42 (trainable params: 1164792)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4048 ValLoss=0.0651 ValAcc=6.71% ValF1=0.0295 (57.32s)
+  Epoch [02/10] TrainLoss=4.0166 ValLoss=0.0604 ValAcc=11.47% ValF1=0.0673 (58.19s)
+  Epoch [03/10] TrainLoss=3.8570 ValLoss=0.0586 ValAcc=13.78% ValF1=0.0935 (57.41s)
+  Epoch [04/10] TrainLoss=3.7228 ValLoss=0.0573 ValAcc=15.61% ValF1=0.1142 (57.81s)
+  Epoch [05/10] TrainLoss=3.6147 ValLoss=0.0554 ValAcc=18.03% ValF1=0.1343 (57.82s)
+  Epoch [06/10] TrainLoss=3.5072 ValLoss=0.0545 ValAcc=20.23% ValF1=0.1535 (57.36s)
+  Epoch [07/10] TrainLoss=3.3952 ValLoss=0.0521 ValAcc=23.44% ValF1=0.1858 (57.83s)
+  Epoch [08/10] TrainLoss=3.3060 ValLoss=0.0510 ValAcc=25.37% ValF1=0.2037 (58.42s)
+  Epoch [09/10] TrainLoss=3.2334 ValLoss=0.0501 ValAcc=26.69% ValF1=0.2219 (57.57s)
+  Epoch [10/10] TrainLoss=3.1957 ValLoss=0.0500 ValAcc=26.95% ValF1=0.2251 (57.65s)
+Adversarial Robustness (eps=0.1): 0.96%
+  -> Test: Acc=28.76% | P=0.2398 | R=0.2876 | MacroF1=0.2416 | PGD=0.96
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 42, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=42 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4321 ValLoss=0.0654 ValAcc=6.40% ValF1=0.0276 (85.56s)
+  Epoch [02/10] TrainLoss=4.0351 ValLoss=0.0610 ValAcc=10.10% ValF1=0.0696 (87.13s)
+  Epoch [03/10] TrainLoss=3.8706 ValLoss=0.0592 ValAcc=13.78% ValF1=0.0903 (85.75s)
+  Epoch [04/10] TrainLoss=3.7273 ValLoss=0.0585 ValAcc=14.41% ValF1=0.0981 (86.52s)
+  Epoch [05/10] TrainLoss=3.6088 ValLoss=0.0552 ValAcc=18.58% ValF1=0.1452 (85.17s)
+
+=== Ablation batch started at 2026-12-07T14:55:34.112681 ===
+
+>>> Starting STL10 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset STL10 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: STL10 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+
+========================================================================
+ABLATION SUMMARY
+========================================================================
+ablation_type dataset     model  encoding  num_qubits  num_layers  params  best_val_acc_mean  best_val_acc_std  test_acc_mean  test_acc_std  test_f1_mean  test_f1_std  pgd_robustness_mean  pgd_robustness_std  avg_epoch_sec_mean  avg_epoch_sec_std
+     baseline   STL10 classical      none           0           0 1687306          39.200000          3.774917      38.758333      2.244797      0.352833     0.037107             9.029167            3.446382            7.903000           0.962631
+        depth   STL10    hybrid amplitude           4           1 4603294          60.400000          3.119295      59.329167      1.512775      0.579833     0.011556             4.845833            1.674736            9.390000           1.757435
+        depth   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+        depth   STL10    hybrid amplitude           4           3 4603302          61.633333          1.913984      62.241667      1.492970      0.617067     0.015676             4.975000            1.905625           12.905000           1.901887
+        depth   STL10    hybrid amplitude           4           4 4603306          59.466667          2.627420      60.004167      2.747793      0.593167     0.025419             4.620833            0.092139           14.533333           1.796261
+     encoding   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+     encoding   STL10    hybrid     angle           4           2 1441430          43.566667          4.340891      43.833333      3.586135      0.412100     0.048120             5.558333            2.216146           10.090000           0.103015
+       qubits   STL10    hybrid amplitude           2           2 4590738          37.133333          8.174554      36.891667      8.013439      0.312700     0.106979             9.379167            3.926201            8.476000           1.154544
+       qubits   STL10    hybrid amplitude           3           2 4594968          50.000000          5.955670      51.850000      6.193835      0.496467     0.071787             5.279167            0.996739            9.681667           1.226652
+       qubits   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+
+Saved results to: D:\DSW Project\Quantumsight\results\ablations\stl10
+
+<<< Finished STL10 (exit=0, 0.5 min)
+
+>>> Starting CIFAR100 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset CIFAR100 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: CIFAR100 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Files already downloaded and verified
+Files already downloaded and verified
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=42 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4321 ValLoss=0.0654 ValAcc=6.40% ValF1=0.0276 (84.45s)
+  Epoch [02/10] TrainLoss=4.0351 ValLoss=0.0610 ValAcc=10.10% ValF1=0.0696 (122.30s)
+  Epoch [03/10] TrainLoss=3.8706 ValLoss=0.0592 ValAcc=13.78% ValF1=0.0903 (116.41s)
+  Epoch [04/10] TrainLoss=3.7273 ValLoss=0.0585 ValAcc=14.41% ValF1=0.0981 (126.90s)
+  Epoch [05/10] TrainLoss=3.6088 ValLoss=0.0552 ValAcc=18.58% ValF1=0.1452 (120.03s)
+  Epoch [06/10] TrainLoss=3.4984 ValLoss=0.0547 ValAcc=19.80% ValF1=0.1557 (129.84s)
+  Epoch [07/10] TrainLoss=3.3874 ValLoss=0.0517 ValAcc=24.10% ValF1=0.1951 (125.12s)
+  Epoch [08/10] TrainLoss=3.2949 ValLoss=0.0507 ValAcc=25.72% ValF1=0.2098 (122.02s)
+  Epoch [09/10] TrainLoss=3.2224 ValLoss=0.0501 ValAcc=27.60% ValF1=0.2289 (122.25s)
+
+=== Ablation batch started at 2026-12-07T15:23:53.181173 ===
+
+>>> Starting STL10 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset STL10 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: STL10 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+
+========================================================================
+ABLATION SUMMARY
+========================================================================
+ablation_type dataset     model  encoding  num_qubits  num_layers  params  best_val_acc_mean  best_val_acc_std  test_acc_mean  test_acc_std  test_f1_mean  test_f1_std  pgd_robustness_mean  pgd_robustness_std  avg_epoch_sec_mean  avg_epoch_sec_std
+     baseline   STL10 classical      none           0           0 1687306          39.200000          3.774917      38.758333      2.244797      0.352833     0.037107             9.029167            3.446382            7.903000           0.962631
+        depth   STL10    hybrid amplitude           4           1 4603294          60.400000          3.119295      59.329167      1.512775      0.579833     0.011556             4.845833            1.674736            9.390000           1.757435
+        depth   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+        depth   STL10    hybrid amplitude           4           3 4603302          61.633333          1.913984      62.241667      1.492970      0.617067     0.015676             4.975000            1.905625           12.905000           1.901887
+        depth   STL10    hybrid amplitude           4           4 4603306          59.466667          2.627420      60.004167      2.747793      0.593167     0.025419             4.620833            0.092139           14.533333           1.796261
+     encoding   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+     encoding   STL10    hybrid     angle           4           2 1441430          43.566667          4.340891      43.833333      3.586135      0.412100     0.048120             5.558333            2.216146           10.090000           0.103015
+       qubits   STL10    hybrid amplitude           2           2 4590738          37.133333          8.174554      36.891667      8.013439      0.312700     0.106979             9.379167            3.926201            8.476000           1.154544
+       qubits   STL10    hybrid amplitude           3           2 4594968          50.000000          5.955670      51.850000      6.193835      0.496467     0.071787             5.279167            0.996739            9.681667           1.226652
+       qubits   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+
+Saved results to: D:\DSW Project\Quantumsight\results\ablations\stl10
+
+<<< Finished STL10 (exit=0, 0.6 min)
+
+>>> Starting CIFAR100 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset CIFAR100 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: CIFAR100 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Files already downloaded and verified
+Files already downloaded and verified
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=42 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4321 ValLoss=0.0654 ValAcc=6.40% ValF1=0.0276 (94.54s)
+  Epoch [02/10] TrainLoss=4.0351 ValLoss=0.0610 ValAcc=10.10% ValF1=0.0696 (109.79s)
+  Epoch [03/10] TrainLoss=3.8706 ValLoss=0.0592 ValAcc=13.78% ValF1=0.0903 (106.93s)
+  Epoch [04/10] TrainLoss=3.7273 ValLoss=0.0585 ValAcc=14.41% ValF1=0.0981 (96.55s)
+  Epoch [05/10] TrainLoss=3.6088 ValLoss=0.0552 ValAcc=18.58% ValF1=0.1452 (110.50s)
+  Epoch [06/10] TrainLoss=3.4984 ValLoss=0.0547 ValAcc=19.80% ValF1=0.1557 (111.07s)
+  Epoch [07/10] TrainLoss=3.3874 ValLoss=0.0517 ValAcc=24.10% ValF1=0.1951 (96.58s)
+  Epoch [08/10] TrainLoss=3.2949 ValLoss=0.0507 ValAcc=25.72% ValF1=0.2098 (98.56s)
+  Epoch [09/10] TrainLoss=3.2224 ValLoss=0.0501 ValAcc=27.60% ValF1=0.2289 (115.01s)
+  Epoch [10/10] TrainLoss=3.1816 ValLoss=0.0500 ValAcc=28.00% ValF1=0.2318 (102.45s)
+Adversarial Robustness (eps=0.1): 1.03%
+  -> Test: Acc=29.07% | P=0.2445 | R=0.2907 | MacroF1=0.2431 | PGD=1.03
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=42 (trainable params: 1164804)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4014 ValLoss=0.0642 ValAcc=8.01% ValF1=0.0441 (119.72s)
+  Epoch [02/10] TrainLoss=3.9935 ValLoss=0.0618 ValAcc=10.13% ValF1=0.0634 (132.00s)
+  Epoch [03/10] TrainLoss=3.8515 ValLoss=0.0596 ValAcc=12.49% ValF1=0.0779 (133.11s)
+  Epoch [04/10] TrainLoss=3.7243 ValLoss=0.0579 ValAcc=14.56% ValF1=0.0948 (128.05s)
+  Epoch [05/10] TrainLoss=3.6096 ValLoss=0.0561 ValAcc=18.08% ValF1=0.1314 (123.29s)
+  Epoch [06/10] TrainLoss=3.4948 ValLoss=0.0539 ValAcc=20.63% ValF1=0.1573 (121.33s)
+  Epoch [07/10] TrainLoss=3.3890 ValLoss=0.0521 ValAcc=23.75% ValF1=0.1892 (128.29s)
+  Epoch [08/10] TrainLoss=3.2905 ValLoss=0.0509 ValAcc=25.82% ValF1=0.2097 (129.72s)
+  Epoch [09/10] TrainLoss=3.2247 ValLoss=0.0499 ValAcc=27.94% ValF1=0.2295 (122.16s)
+  Epoch [10/10] TrainLoss=3.1839 ValLoss=0.0498 ValAcc=27.49% ValF1=0.2253 (104.21s)
+Adversarial Robustness (eps=0.1): 1.06%
+  -> Test: Acc=28.61% | P=0.2349 | R=0.2861 | MacroF1=0.2362 | PGD=1.06
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 42, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=42 (trainable params: 633072)
+========================================================================
+  Epoch [01/10] TrainLoss=4.5388 ValLoss=0.0680 ValAcc=4.36% ValF1=0.0129 (92.74s)
+  Epoch [02/10] TrainLoss=4.2517 ValLoss=0.0650 ValAcc=5.56% ValF1=0.0227 (89.35s)
+  Epoch [03/10] TrainLoss=4.1424 ValLoss=0.0633 ValAcc=7.11% ValF1=0.0355 (92.89s)
+  Epoch [04/10] TrainLoss=4.0378 ValLoss=0.0634 ValAcc=7.21% ValF1=0.0415 (91.40s)
+  Epoch [05/10] TrainLoss=3.9539 ValLoss=0.0606 ValAcc=9.62% ValF1=0.0553 (90.63s)
+  Epoch [06/10] TrainLoss=3.8695 ValLoss=0.0601 ValAcc=10.94% ValF1=0.0700 (90.69s)
+  Epoch [07/10] TrainLoss=3.7893 ValLoss=0.0584 ValAcc=12.68% ValF1=0.0850 (91.96s)
+  Epoch [08/10] TrainLoss=3.7121 ValLoss=0.0575 ValAcc=14.00% ValF1=0.0969 (90.34s)
+  Epoch [09/10] TrainLoss=3.6512 ValLoss=0.0565 ValAcc=15.40% ValF1=0.1122 (93.85s)
+  Epoch [10/10] TrainLoss=3.6223 ValLoss=0.0565 ValAcc=15.37% ValF1=0.1103 (90.66s)
+Adversarial Robustness (eps=0.1): 0.85%
+  -> Test: Acc=15.94% | P=0.1081 | R=0.1594 | MacroF1=0.1135 | PGD=0.85
+Files already downloaded and verified
+Files already downloaded and verified
+
+========================================================================
+RUN: baseline | classical | enc=none | q=0 | L=0 | seed=0 (trainable params: 1710436)
+========================================================================
+  Epoch [01/10] TrainLoss=4.1075 ValLoss=0.0641 ValAcc=8.42% ValF1=0.0538 (41.59s)
+  Epoch [02/10] TrainLoss=3.9296 ValLoss=0.0618 ValAcc=11.46% ValF1=0.0807 (42.53s)
+  Epoch [03/10] TrainLoss=3.7705 ValLoss=0.0589 ValAcc=13.83% ValF1=0.1024 (43.75s)
+  Epoch [04/10] TrainLoss=3.6508 ValLoss=0.0576 ValAcc=16.01% ValF1=0.1322 (39.85s)
+  Epoch [05/10] TrainLoss=3.5440 ValLoss=0.0566 ValAcc=18.01% ValF1=0.1544 (44.12s)
+  Epoch [06/10] TrainLoss=3.4660 ValLoss=0.0529 ValAcc=23.07% ValF1=0.1978 (44.05s)
+  Epoch [07/10] TrainLoss=3.4129 ValLoss=0.0542 ValAcc=21.51% ValF1=0.1826 (44.11s)
+  Epoch [08/10] TrainLoss=3.3666 ValLoss=0.0537 ValAcc=22.13% ValF1=0.1955 (45.15s)
+  Epoch [09/10] TrainLoss=3.3311 ValLoss=0.0517 ValAcc=24.77% ValF1=0.2172 (42.63s)
+  Epoch [10/10] TrainLoss=3.2900 ValLoss=0.0520 ValAcc=25.15% ValF1=0.2223 (42.97s)
+Adversarial Robustness (eps=0.1): 0.89%
+  -> Test: Acc=24.69% | P=0.2816 | R=0.2469 | MacroF1=0.2190 | PGD=0.89
+Using default.qubit simulator with 2 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=2 | L=2 | seed=0 (trainable params: 1158380)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4575 ValLoss=0.0669 ValAcc=4.20% ValF1=0.0120 (65.24s)
+  Epoch [02/10] TrainLoss=4.2175 ValLoss=0.0653 ValAcc=5.39% ValF1=0.0187 (66.11s)
+  Epoch [03/10] TrainLoss=4.1466 ValLoss=0.0645 ValAcc=6.19% ValF1=0.0247 (67.01s)
+  Epoch [04/10] TrainLoss=4.0587 ValLoss=0.0627 ValAcc=8.42% ValF1=0.0423 (66.89s)
+  Epoch [05/10] TrainLoss=3.9706 ValLoss=0.0612 ValAcc=9.52% ValF1=0.0474 (70.12s)
+  Epoch [06/10] TrainLoss=3.8968 ValLoss=0.0600 ValAcc=10.52% ValF1=0.0591 (69.27s)
+  Epoch [07/10] TrainLoss=3.8304 ValLoss=0.0589 ValAcc=11.66% ValF1=0.0669 (67.88s)
+  Epoch [08/10] TrainLoss=3.7653 ValLoss=0.0579 ValAcc=12.77% ValF1=0.0731 (69.09s)
+  Epoch [09/10] TrainLoss=3.7166 ValLoss=0.0575 ValAcc=13.25% ValF1=0.0805 (71.03s)
+  Epoch [10/10] TrainLoss=3.6931 ValLoss=0.0575 ValAcc=13.21% ValF1=0.0798 (60.47s)
+Adversarial Robustness (eps=0.1): 0.81%
+  -> Test: Acc=14.14% | P=0.0766 | R=0.1414 | MacroF1=0.0842 | PGD=0.81
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=0 (trainable params: 1160562)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4325 ValLoss=0.0661 ValAcc=4.92% ValF1=0.0183 (77.51s)
+  Epoch [02/10] TrainLoss=4.1054 ValLoss=0.0637 ValAcc=7.14% ValF1=0.0341 (80.19s)
+  Epoch [03/10] TrainLoss=3.9667 ValLoss=0.0616 ValAcc=10.08% ValF1=0.0530 (79.98s)
+  Epoch [04/10] TrainLoss=3.8563 ValLoss=0.0591 ValAcc=11.95% ValF1=0.0699 (78.43s)
+  Epoch [05/10] TrainLoss=3.7512 ValLoss=0.0578 ValAcc=13.75% ValF1=0.0936 (81.39s)
+  Epoch [06/10] TrainLoss=3.6598 ValLoss=0.0571 ValAcc=14.97% ValF1=0.1068 (76.72s)
+  Epoch [07/10] TrainLoss=3.5594 ValLoss=0.0543 ValAcc=18.44% ValF1=0.1357 (56.23s)
+  Epoch [08/10] TrainLoss=3.4733 ValLoss=0.0532 ValAcc=21.02% ValF1=0.1675 (53.22s)
+  Epoch [09/10] TrainLoss=3.4124 ValLoss=0.0527 ValAcc=21.46% ValF1=0.1717 (67.79s)
+  Epoch [10/10] TrainLoss=3.3762 ValLoss=0.0525 ValAcc=22.23% ValF1=0.1781 (82.38s)
+Adversarial Robustness (eps=0.1): 1.05%
+  -> Test: Acc=23.13% | P=0.1752 | R=0.2313 | MacroF1=0.1830 | PGD=1.05
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=0 (trainable params: 1164796)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4217 ValLoss=0.0646 ValAcc=7.72% ValF1=0.0352 (93.13s)
+  Epoch [02/10] TrainLoss=4.0414 ValLoss=0.0614 ValAcc=10.23% ValF1=0.0692 (97.50s)
+  Epoch [03/10] TrainLoss=3.8704 ValLoss=0.0588 ValAcc=13.17% ValF1=0.0875 (99.38s)
+  Epoch [04/10] TrainLoss=3.7248 ValLoss=0.0575 ValAcc=15.94% ValF1=0.1081 (90.88s)
+  Epoch [05/10] TrainLoss=3.5954 ValLoss=0.0553 ValAcc=18.58% ValF1=0.1376 (91.36s)
+  Epoch [06/10] TrainLoss=3.4776 ValLoss=0.0534 ValAcc=20.99% ValF1=0.1631 (92.34s)
+  Epoch [07/10] TrainLoss=3.3696 ValLoss=0.0515 ValAcc=23.84% ValF1=0.1996 (84.80s)
+  Epoch [08/10] TrainLoss=3.2749 ValLoss=0.0500 ValAcc=26.92% ValF1=0.2256 (85.62s)
+  Epoch [09/10] TrainLoss=3.2036 ValLoss=0.0494 ValAcc=27.48% ValF1=0.2311 (79.33s)
+  Epoch [10/10] TrainLoss=3.1649 ValLoss=0.0491 ValAcc=28.05% ValF1=0.2365 (72.41s)
+Adversarial Robustness (eps=0.1): 1.28%
+  -> Test: Acc=28.84% | P=0.2402 | R=0.2884 | MacroF1=0.2418 | PGD=1.28
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=0 (trainable params: 1164792)
+========================================================================
+  Epoch [01/10] TrainLoss=4.3954 ValLoss=0.0641 ValAcc=7.41% ValF1=0.0388 (62.50s)
+  Epoch [02/10] TrainLoss=4.0278 ValLoss=0.0623 ValAcc=10.02% ValF1=0.0648 (76.49s)
+  Epoch [03/10] TrainLoss=3.8737 ValLoss=0.0601 ValAcc=12.67% ValF1=0.0801 (75.02s)
+  Epoch [04/10] TrainLoss=3.7344 ValLoss=0.0575 ValAcc=15.28% ValF1=0.1097 (77.46s)
+  Epoch [05/10] TrainLoss=3.6129 ValLoss=0.0556 ValAcc=18.23% ValF1=0.1363 (76.14s)
+  Epoch [06/10] TrainLoss=3.4946 ValLoss=0.0541 ValAcc=20.82% ValF1=0.1624 (78.72s)
+  Epoch [07/10] TrainLoss=3.3893 ValLoss=0.0517 ValAcc=24.08% ValF1=0.2016 (76.70s)
+  Epoch [08/10] TrainLoss=3.2979 ValLoss=0.0505 ValAcc=26.50% ValF1=0.2275 (76.20s)
+  Epoch [09/10] TrainLoss=3.2252 ValLoss=0.0499 ValAcc=27.16% ValF1=0.2314 (73.04s)
+  Epoch [10/10] TrainLoss=3.1926 ValLoss=0.0497 ValAcc=27.50% ValF1=0.2339 (64.11s)
+Adversarial Robustness (eps=0.1): 0.94%
+  -> Test: Acc=28.73% | P=0.2366 | R=0.2873 | MacroF1=0.2416 | PGD=0.94
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 0, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=0 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4437 ValLoss=0.0659 ValAcc=5.94% ValF1=0.0270 (85.62s)
+  Epoch [02/10] TrainLoss=4.0848 ValLoss=0.0632 ValAcc=8.07% ValF1=0.0532 (95.43s)
+  Epoch [03/10] TrainLoss=3.8974 ValLoss=0.0596 ValAcc=11.96% ValF1=0.0805 (109.85s)
+
+=== Ablation batch started at 2026-12-07T19:24:44.582079 ===
+
+>>> Starting STL10 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset STL10 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: STL10 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 1}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 1}
+
+========================================================================
+ABLATION SUMMARY
+========================================================================
+ablation_type dataset     model  encoding  num_qubits  num_layers  params  best_val_acc_mean  best_val_acc_std  test_acc_mean  test_acc_std  test_f1_mean  test_f1_std  pgd_robustness_mean  pgd_robustness_std  avg_epoch_sec_mean  avg_epoch_sec_std
+     baseline   STL10 classical      none           0           0 1687306          39.200000          3.774917      38.758333      2.244797      0.352833     0.037107             9.029167            3.446382            7.903000           0.962631
+        depth   STL10    hybrid amplitude           4           1 4603294          60.400000          3.119295      59.329167      1.512775      0.579833     0.011556             4.845833            1.674736            9.390000           1.757435
+        depth   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+        depth   STL10    hybrid amplitude           4           3 4603302          61.633333          1.913984      62.241667      1.492970      0.617067     0.015676             4.975000            1.905625           12.905000           1.901887
+        depth   STL10    hybrid amplitude           4           4 4603306          59.466667          2.627420      60.004167      2.747793      0.593167     0.025419             4.620833            0.092139           14.533333           1.796261
+     encoding   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+     encoding   STL10    hybrid     angle           4           2 1441430          43.566667          4.340891      43.833333      3.586135      0.412100     0.048120             5.558333            2.216146           10.090000           0.103015
+       qubits   STL10    hybrid amplitude           2           2 4590738          37.133333          8.174554      36.891667      8.013439      0.312700     0.106979             9.379167            3.926201            8.476000           1.154544
+       qubits   STL10    hybrid amplitude           3           2 4594968          50.000000          5.955670      51.850000      6.193835      0.496467     0.071787             5.279167            0.996739            9.681667           1.226652
+       qubits   STL10    hybrid amplitude           4           2 4603298          62.500000          1.915724      62.454167      0.573549      0.616967     0.006757             4.475000            1.083902           11.067667           2.253540
+
+Saved results to: D:\DSW Project\Quantumsight\results\ablations\stl10
+
+<<< Finished STL10 (exit=0, 0.4 min)
+
+>>> Starting CIFAR100 full ablation: C:\Users\kalya\miniconda3\envs\research\python.exe D:\DSW Project\Quantumsight\scripts\ablations.py --dataset CIFAR100 --ablation all --qubits 2 3 4 --layers 1 2 3 4 --epochs 10 --batch-size 64 --seeds 42 0 1 --fmt png --resume
+Dataset: CIFAR100 | Device: cuda | Total planned runs: 30
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 3, 'seed': 42}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 4, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'encoding', 'model': 'hybrid', 'encoding': 'angle', 'num_qubits': 4, 'num_layers': 2, 'seed': 42}
+Skipping completed run: {'ablation_type': 'baseline', 'model': 'classical', 'encoding': 'none', 'num_qubits': 0, 'num_layers': 0, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 2, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 3, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'qubits', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 1, 'seed': 0}
+Skipping completed run: {'ablation_type': 'depth', 'model': 'hybrid', 'encoding': 'amplitude', 'num_qubits': 4, 'num_layers': 2, 'seed': 0}
+Files already downloaded and verified
+Files already downloaded and verified
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=0 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4437 ValLoss=0.0659 ValAcc=5.94% ValF1=0.0270 (82.56s)
+  Epoch [02/10] TrainLoss=4.0848 ValLoss=0.0632 ValAcc=8.07% ValF1=0.0532 (82.64s)
+  Epoch [03/10] TrainLoss=3.8974 ValLoss=0.0596 ValAcc=11.96% ValF1=0.0805 (85.74s)
+  Epoch [04/10] TrainLoss=3.7440 ValLoss=0.0571 ValAcc=15.57% ValF1=0.1152 (83.96s)
+  Epoch [05/10] TrainLoss=3.6034 ValLoss=0.0554 ValAcc=17.98% ValF1=0.1330 (83.57s)
+  Epoch [06/10] TrainLoss=3.4859 ValLoss=0.0535 ValAcc=21.10% ValF1=0.1653 (81.78s)
+  Epoch [07/10] TrainLoss=3.3754 ValLoss=0.0515 ValAcc=24.10% ValF1=0.1987 (82.76s)
+  Epoch [08/10] TrainLoss=3.2893 ValLoss=0.0503 ValAcc=26.08% ValF1=0.2205 (85.98s)
+  Epoch [09/10] TrainLoss=3.2234 ValLoss=0.0495 ValAcc=27.88% ValF1=0.2355 (82.63s)
+  Epoch [10/10] TrainLoss=3.1854 ValLoss=0.0494 ValAcc=27.73% ValF1=0.2350 (84.52s)
+Adversarial Robustness (eps=0.1): 0.97%
+  -> Test: Acc=28.64% | P=0.2325 | R=0.2864 | MacroF1=0.2396 | PGD=0.97
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=0 (trainable params: 1164804)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4123 ValLoss=0.0650 ValAcc=6.66% ValF1=0.0353 (97.37s)
+  Epoch [02/10] TrainLoss=4.0186 ValLoss=0.0620 ValAcc=9.90% ValF1=0.0639 (96.54s)
+  Epoch [03/10] TrainLoss=3.8718 ValLoss=0.0596 ValAcc=13.21% ValF1=0.0851 (96.95s)
+  Epoch [04/10] TrainLoss=3.7288 ValLoss=0.0577 ValAcc=15.33% ValF1=0.1080 (94.04s)
+  Epoch [05/10] TrainLoss=3.6017 ValLoss=0.0554 ValAcc=18.35% ValF1=0.1400 (97.78s)
+  Epoch [06/10] TrainLoss=3.4834 ValLoss=0.0532 ValAcc=21.53% ValF1=0.1685 (99.13s)
+  Epoch [07/10] TrainLoss=3.3732 ValLoss=0.0512 ValAcc=25.14% ValF1=0.2077 (94.75s)
+  Epoch [08/10] TrainLoss=3.2788 ValLoss=0.0500 ValAcc=27.16% ValF1=0.2237 (97.97s)
+  Epoch [09/10] TrainLoss=3.2010 ValLoss=0.0495 ValAcc=27.82% ValF1=0.2351 (95.26s)
+  Epoch [10/10] TrainLoss=3.1629 ValLoss=0.0493 ValAcc=27.90% ValF1=0.2368 (98.83s)
+Adversarial Robustness (eps=0.1): 1.19%
+  -> Test: Acc=29.33% | P=0.2465 | R=0.2933 | MacroF1=0.2456 | PGD=1.19
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 0, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=0 (trainable params: 633072)
+========================================================================
+  Epoch [01/10] TrainLoss=4.5146 ValLoss=0.0683 ValAcc=4.24% ValF1=0.0106 (71.86s)
+  Epoch [02/10] TrainLoss=4.2490 ValLoss=0.0661 ValAcc=5.55% ValF1=0.0229 (71.46s)
+  Epoch [03/10] TrainLoss=4.1178 ValLoss=0.0629 ValAcc=6.99% ValF1=0.0358 (70.45s)
+  Epoch [04/10] TrainLoss=4.0084 ValLoss=0.0630 ValAcc=7.31% ValF1=0.0441 (70.31s)
+  Epoch [05/10] TrainLoss=3.9081 ValLoss=0.0620 ValAcc=9.27% ValF1=0.0618 (71.53s)
+  Epoch [06/10] TrainLoss=3.8134 ValLoss=0.0588 ValAcc=12.72% ValF1=0.0881 (71.61s)
+  Epoch [07/10] TrainLoss=3.7254 ValLoss=0.0575 ValAcc=13.62% ValF1=0.1012 (70.47s)
+  Epoch [08/10] TrainLoss=3.6378 ValLoss=0.0560 ValAcc=15.92% ValF1=0.1217 (70.69s)
+  Epoch [09/10] TrainLoss=3.5684 ValLoss=0.0550 ValAcc=17.62% ValF1=0.1331 (70.88s)
+  Epoch [10/10] TrainLoss=3.5341 ValLoss=0.0549 ValAcc=17.81% ValF1=0.1365 (70.88s)
+Adversarial Robustness (eps=0.1): 0.67%
+  -> Test: Acc=18.44% | P=0.1378 | R=0.1844 | MacroF1=0.1383 | PGD=0.67
+Files already downloaded and verified
+Files already downloaded and verified
+
+========================================================================
+RUN: baseline | classical | enc=none | q=0 | L=0 | seed=1 (trainable params: 1710436)
+========================================================================
+  Epoch [01/10] TrainLoss=4.1116 ValLoss=0.0636 ValAcc=8.91% ValF1=0.0535 (34.33s)
+  Epoch [02/10] TrainLoss=3.9359 ValLoss=0.0606 ValAcc=11.67% ValF1=0.0776 (34.51s)
+  Epoch [03/10] TrainLoss=3.7663 ValLoss=0.0586 ValAcc=14.28% ValF1=0.1044 (34.72s)
+  Epoch [04/10] TrainLoss=3.6366 ValLoss=0.0558 ValAcc=19.17% ValF1=0.1521 (34.50s)
+  Epoch [05/10] TrainLoss=3.5355 ValLoss=0.0560 ValAcc=18.55% ValF1=0.1529 (34.62s)
+  Epoch [06/10] TrainLoss=3.4646 ValLoss=0.0539 ValAcc=21.87% ValF1=0.1776 (34.79s)
+  Epoch [07/10] TrainLoss=3.4093 ValLoss=0.0527 ValAcc=24.04% ValF1=0.2089 (35.40s)
+  Epoch [08/10] TrainLoss=3.3649 ValLoss=0.0538 ValAcc=22.25% ValF1=0.1810 (34.25s)
+  Epoch [09/10] TrainLoss=3.3293 ValLoss=0.0525 ValAcc=23.61% ValF1=0.2058 (34.81s)
+  Epoch [10/10] TrainLoss=3.2945 ValLoss=0.0527 ValAcc=23.82% ValF1=0.2164 (41.86s)
+Adversarial Robustness (eps=0.1): 1.44%
+  -> Test: Acc=24.01% | P=0.2508 | R=0.2401 | MacroF1=0.2031 | PGD=1.44
+Using default.qubit simulator with 2 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=2 | L=2 | seed=1 (trainable params: 1158380)
+========================================================================
+  Epoch [01/10] TrainLoss=4.5068 ValLoss=0.0673 ValAcc=3.85% ValF1=0.0103 (59.12s)
+  Epoch [02/10] TrainLoss=4.2314 ValLoss=0.0657 ValAcc=5.84% ValF1=0.0173 (65.47s)
+  Epoch [03/10] TrainLoss=4.1388 ValLoss=0.0643 ValAcc=6.18% ValF1=0.0220 (80.20s)
+  Epoch [04/10] TrainLoss=4.0575 ValLoss=0.0631 ValAcc=7.49% ValF1=0.0370 (70.60s)
+  Epoch [05/10] TrainLoss=3.9792 ValLoss=0.0622 ValAcc=7.86% ValF1=0.0364 (70.56s)
+  Epoch [06/10] TrainLoss=3.9054 ValLoss=0.0608 ValAcc=9.70% ValF1=0.0586 (62.75s)
+  Epoch [07/10] TrainLoss=3.8448 ValLoss=0.0595 ValAcc=11.47% ValF1=0.0732 (73.00s)
+  Epoch [08/10] TrainLoss=3.7863 ValLoss=0.0586 ValAcc=11.84% ValF1=0.0749 (70.95s)
+  Epoch [09/10] TrainLoss=3.7332 ValLoss=0.0581 ValAcc=12.62% ValF1=0.0811 (68.21s)
+  Epoch [10/10] TrainLoss=3.7089 ValLoss=0.0581 ValAcc=12.70% ValF1=0.0811 (69.15s)
+Adversarial Robustness (eps=0.1): 0.42%
+  -> Test: Acc=13.34% | P=0.1032 | R=0.1334 | MacroF1=0.0825 | PGD=0.42
+Using default.qubit simulator with 3 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=3 | L=2 | seed=1 (trainable params: 1160562)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4451 ValLoss=0.0664 ValAcc=4.99% ValF1=0.0195 (88.89s)
+  Epoch [02/10] TrainLoss=4.1210 ValLoss=0.0631 ValAcc=7.84% ValF1=0.0434 (87.74s)
+  Epoch [03/10] TrainLoss=3.9908 ValLoss=0.0616 ValAcc=9.53% ValF1=0.0531 (87.23s)
+  Epoch [04/10] TrainLoss=3.8710 ValLoss=0.0596 ValAcc=10.87% ValF1=0.0605 (88.25s)
+  Epoch [05/10] TrainLoss=3.7648 ValLoss=0.0581 ValAcc=14.28% ValF1=0.0930 (86.11s)
+  Epoch [06/10] TrainLoss=3.6496 ValLoss=0.0559 ValAcc=16.70% ValF1=0.1151 (87.77s)
+  Epoch [07/10] TrainLoss=3.5613 ValLoss=0.0552 ValAcc=17.99% ValF1=0.1374 (89.54s)
+  Epoch [08/10] TrainLoss=3.4803 ValLoss=0.0536 ValAcc=20.67% ValF1=0.1653 (87.01s)
+  Epoch [09/10] TrainLoss=3.4070 ValLoss=0.0530 ValAcc=21.81% ValF1=0.1731 (88.82s)
+  Epoch [10/10] TrainLoss=3.3811 ValLoss=0.0529 ValAcc=22.19% ValF1=0.1791 (88.51s)
+Adversarial Robustness (eps=0.1): 0.99%
+  -> Test: Acc=22.58% | P=0.1765 | R=0.2258 | MacroF1=0.1797 | PGD=0.99
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: qubits | hybrid | enc=amplitude | q=4 | L=2 | seed=1 (trainable params: 1164796)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4249 ValLoss=0.0644 ValAcc=7.73% ValF1=0.0354 (98.64s)
+  Epoch [02/10] TrainLoss=4.0276 ValLoss=0.0616 ValAcc=10.08% ValF1=0.0634 (99.21s)
+  Epoch [03/10] TrainLoss=3.8813 ValLoss=0.0594 ValAcc=12.41% ValF1=0.0818 (98.79s)
+  Epoch [04/10] TrainLoss=3.7379 ValLoss=0.0577 ValAcc=15.02% ValF1=0.1095 (98.54s)
+  Epoch [05/10] TrainLoss=3.6035 ValLoss=0.0548 ValAcc=19.38% ValF1=0.1448 (98.41s)
+  Epoch [06/10] TrainLoss=3.4875 ValLoss=0.0540 ValAcc=21.03% ValF1=0.1716 (99.62s)
+  Epoch [07/10] TrainLoss=3.3845 ValLoss=0.0520 ValAcc=24.07% ValF1=0.2038 (99.24s)
+  Epoch [08/10] TrainLoss=3.2928 ValLoss=0.0509 ValAcc=25.79% ValF1=0.2199 (99.82s)
+  Epoch [09/10] TrainLoss=3.2233 ValLoss=0.0501 ValAcc=27.52% ValF1=0.2337 (100.00s)
+  Epoch [10/10] TrainLoss=3.1873 ValLoss=0.0500 ValAcc=27.18% ValF1=0.2319 (98.94s)
+Adversarial Robustness (eps=0.1): 1.36%
+  -> Test: Acc=28.58% | P=0.2400 | R=0.2858 | MacroF1=0.2401 | PGD=1.36
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=1 | seed=1 (trainable params: 1164792)
+========================================================================
+  Epoch [01/10] TrainLoss=4.3700 ValLoss=0.0646 ValAcc=7.54% ValF1=0.0418 (81.93s)
+  Epoch [02/10] TrainLoss=4.0114 ValLoss=0.0613 ValAcc=9.38% ValF1=0.0537 (81.52s)
+  Epoch [03/10] TrainLoss=3.8671 ValLoss=0.0602 ValAcc=11.45% ValF1=0.0723 (83.02s)
+  Epoch [04/10] TrainLoss=3.7238 ValLoss=0.0626 ValAcc=10.63% ValF1=0.0731 (83.06s)
+  Epoch [05/10] TrainLoss=3.5892 ValLoss=0.0547 ValAcc=18.62% ValF1=0.1463 (92.18s)
+  Epoch [06/10] TrainLoss=3.4757 ValLoss=0.0538 ValAcc=21.22% ValF1=0.1694 (84.24s)
+  Epoch [07/10] TrainLoss=3.3662 ValLoss=0.0518 ValAcc=23.85% ValF1=0.1946 (82.29s)
+  Epoch [08/10] TrainLoss=3.2714 ValLoss=0.0505 ValAcc=25.91% ValF1=0.2168 (81.19s)
+  Epoch [09/10] TrainLoss=3.1984 ValLoss=0.0497 ValAcc=27.77% ValF1=0.2381 (80.47s)
+  Epoch [10/10] TrainLoss=3.1498 ValLoss=0.0495 ValAcc=27.74% ValF1=0.2378 (82.03s)
+Adversarial Robustness (eps=0.1): 0.98%
+  -> Test: Acc=28.73% | P=0.2414 | R=0.2873 | MacroF1=0.2461 | PGD=0.98
+
+Reusing cached result for depth: ('hybrid', 'amplitude', 4, 2, 1, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=3 | seed=1 (trainable params: 1164800)
+========================================================================
+  Epoch [01/10] TrainLoss=4.4098 ValLoss=0.0653 ValAcc=5.93% ValF1=0.0261 (110.43s)
+  Epoch [02/10] TrainLoss=4.0123 ValLoss=0.0617 ValAcc=9.46% ValF1=0.0615 (115.62s)
+  Epoch [03/10] TrainLoss=3.8615 ValLoss=0.0606 ValAcc=12.63% ValF1=0.0825 (103.08s)
+  Epoch [04/10] TrainLoss=3.7271 ValLoss=0.0603 ValAcc=13.69% ValF1=0.0966 (97.73s)
+  Epoch [05/10] TrainLoss=3.6046 ValLoss=0.0547 ValAcc=19.26% ValF1=0.1424 (97.35s)
+  Epoch [06/10] TrainLoss=3.4932 ValLoss=0.0542 ValAcc=21.05% ValF1=0.1687 (101.12s)
+  Epoch [07/10] TrainLoss=3.3872 ValLoss=0.0529 ValAcc=22.81% ValF1=0.1861 (98.95s)
+  Epoch [08/10] TrainLoss=3.2934 ValLoss=0.0507 ValAcc=25.69% ValF1=0.2107 (97.49s)
+  Epoch [09/10] TrainLoss=3.2214 ValLoss=0.0501 ValAcc=27.05% ValF1=0.2214 (96.26s)
+  Epoch [10/10] TrainLoss=3.1818 ValLoss=0.0497 ValAcc=27.17% ValF1=0.2258 (97.51s)
+Adversarial Robustness (eps=0.1): 0.89%
+  -> Test: Acc=28.47% | P=0.2367 | R=0.2847 | MacroF1=0.2366 | PGD=0.89
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: depth | hybrid | enc=amplitude | q=4 | L=4 | seed=1 (trainable params: 1164804)
+========================================================================
+  Epoch [01/10] TrainLoss=4.3990 ValLoss=0.0646 ValAcc=7.03% ValF1=0.0325 (112.07s)
+  Epoch [02/10] TrainLoss=4.0270 ValLoss=0.0620 ValAcc=9.55% ValF1=0.0588 (112.29s)
+  Epoch [03/10] TrainLoss=3.8808 ValLoss=0.0603 ValAcc=11.66% ValF1=0.0732 (111.86s)
+  Epoch [04/10] TrainLoss=3.7403 ValLoss=0.0573 ValAcc=15.79% ValF1=0.1114 (111.25s)
+  Epoch [05/10] TrainLoss=3.6164 ValLoss=0.0554 ValAcc=18.26% ValF1=0.1337 (112.69s)
+  Epoch [06/10] TrainLoss=3.4900 ValLoss=0.0537 ValAcc=21.05% ValF1=0.1605 (111.75s)
+  Epoch [07/10] TrainLoss=3.3891 ValLoss=0.0523 ValAcc=23.29% ValF1=0.1869 (112.32s)
+  Epoch [08/10] TrainLoss=3.2922 ValLoss=0.0507 ValAcc=25.74% ValF1=0.2110 (111.91s)
+  Epoch [09/10] TrainLoss=3.2226 ValLoss=0.0500 ValAcc=26.87% ValF1=0.2244 (111.74s)
+  Epoch [10/10] TrainLoss=3.1837 ValLoss=0.0497 ValAcc=27.77% ValF1=0.2316 (111.51s)
+Adversarial Robustness (eps=0.1): 1.12%
+  -> Test: Acc=28.72% | P=0.2338 | R=0.2872 | MacroF1=0.2392 | PGD=1.12
+
+Reusing cached result for encoding: ('hybrid', 'amplitude', 4, 2, 1, 10)
+Using default.qubit simulator with 4 qubits
+
+========================================================================
+RUN: encoding | hybrid | enc=angle | q=4 | L=2 | seed=1 (trainable params: 633072)
+========================================================================
+  Epoch [01/10] TrainLoss=4.5142 ValLoss=0.0673 ValAcc=3.80% ValF1=0.0143 (91.37s)
+  Epoch [02/10] TrainLoss=4.2214 ValLoss=0.0651 ValAcc=5.66% ValF1=0.0294 (91.64s)
+  Epoch [03/10] TrainLoss=4.0869 ValLoss=0.0630 ValAcc=7.20% ValF1=0.0484 (91.51s)
+  Epoch [04/10] TrainLoss=3.9537 ValLoss=0.0604 ValAcc=10.62% ValF1=0.0760 (91.24s)
+  Epoch [05/10] TrainLoss=3.8655 ValLoss=0.0593 ValAcc=11.15% ValF1=0.0810 (91.94s)
+  Epoch [06/10] TrainLoss=3.7663 ValLoss=0.0578 ValAcc=14.37% ValF1=0.1096 (87.08s)
+  Epoch [07/10] TrainLoss=3.6785 ValLoss=0.0572 ValAcc=14.62% ValF1=0.1149 (94.57s)
+  Epoch [08/10] TrainLoss=3.5962 ValLoss=0.0555 ValAcc=17.60% ValF1=0.1386 (93.81s)
+  Epoch [09/10] TrainLoss=3.5316 ValLoss=0.0547 ValAcc=18.82% ValF1=0.1496 (96.37s)
+  Epoch [10/10] TrainLoss=3.5003 ValLoss=0.0545 ValAcc=18.87% ValF1=0.1495 (93.73s)
+Adversarial Robustness (eps=0.1): 0.46%
+  -> Test: Acc=18.87% | P=0.1453 | R=0.1887 | MacroF1=0.1448 | PGD=0.46
+
+========================================================================
+ABLATION SUMMARY
+========================================================================
+ablation_type  dataset     model  encoding  num_qubits  num_layers  params  best_val_acc_mean  best_val_acc_std  test_acc_mean  test_acc_std  test_f1_mean  test_f1_std  pgd_robustness_mean  pgd_robustness_std  avg_epoch_sec_mean  avg_epoch_sec_std
+     baseline CIFAR100 classical      none           0           0 1710436          25.770000          2.109479      25.693333      2.351432      0.226667     0.028193             1.110000            0.291033           37.554000           4.817962
+        depth CIFAR100    hybrid amplitude           4           1 1164792          27.406667          0.417892      28.740000      0.017321      0.243100     0.002598             0.960000            0.020000           71.523000          12.858994
+        depth CIFAR100    hybrid amplitude           4           2 1164796          27.826667          0.274651      28.873333      0.311341      0.241367     0.001115             1.243333            0.138684           86.712000          13.497982
+        depth CIFAR100    hybrid amplitude           4           3 1164800          27.683333          0.448590      28.726667      0.309246      0.239767     0.003253             0.963333            0.070238           96.454000          11.198876
+        depth CIFAR100    hybrid amplitude           4           4 1164804          27.870000          0.088882      28.886667      0.387857      0.240333     0.004801             1.123333            0.065064          110.996333          13.687368
+     encoding CIFAR100    hybrid amplitude           4           2 1164796          27.826667          0.274651      28.873333      0.311341      0.241367     0.001115             1.243333            0.138684           86.712000          13.497982
+     encoding CIFAR100    hybrid     angle           4           2  633072          17.360000          1.778229      17.750000      1.582182      0.132200     0.016518             0.660000            0.195192           84.930667          12.059260
+       qubits CIFAR100    hybrid amplitude           2           2 1158380          13.160000          0.422256      13.856667      0.448144      0.082633     0.001504             0.613333            0.195021           62.587667           9.681582
+       qubits CIFAR100    hybrid amplitude           3           2 1160562          22.226667          0.035119      23.110000      0.520288      0.181967     0.001966             1.040000            0.045826           74.544333          12.902259
+       qubits CIFAR100    hybrid amplitude           4           2 1164796          27.826667          0.274651      28.873333      0.311341      0.241367     0.001115             1.243333            0.138684           86.712000          13.497982
+
+Saved results to: D:\DSW Project\Quantumsight\results\ablations\cifar100
+
+<<< Finished CIFAR100 (exit=0, 203.9 min)
