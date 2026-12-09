@@ -6,7 +6,5 @@ venv/
 env/
 /data/
 *.pth
-*.eps
-*.png
 .ipynb_checkpoints/
 .DS_Store
